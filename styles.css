@@ -125,3 +125,24 @@ form .btn.full{margin-top:12px}
   #loginForm p{flex-direction:column;align-items:stretch}
   #loginForm .btn{width:100%}
 }
+
+/* Compact prices section */
+#prices{padding-top:14px;padding-bottom:14px}
+#prices h2{font-size:24px;margin-bottom:10px}
+#prices .cards{grid-template-columns:repeat(4,1fr);gap:10px}
+#prices .card{padding:12px 13px;border-radius:14px}
+#prices .card h3{font-size:15.5px;margin:0 0 2px}
+#prices .card p{font-size:13px;line-height:1.4;margin:4px 0 0;color:var(--muted)}
+#prices .price{font-size:23px;margin:1px 0;color:var(--brand)}
+#prices .price span{font-size:12.5px}
+#prices .note-grid{gap:10px;margin-top:10px}
+#prices .note{padding:10px 13px;font-size:13.5px;border-radius:13px}
+#prices .pickup-title{margin-top:16px;font-size:17px}
+#prices .pickup-grid{grid-template-columns:repeat(6,1fr);gap:8px}
+#prices .pickup-grid div{padding:8px 6px;border-radius:11px;font-size:13px}
+#prices .outside-note{font-size:13.5px;margin:10px 0 0}
+@media(max-width:760px){
+  #prices .cards{grid-template-columns:repeat(2,1fr)}
+  #prices .pickup-grid{grid-template-columns:repeat(3,1fr)}
+  #prices .note-grid{grid-template-columns:1fr}
+}
