@@ -3,5 +3,5 @@
 window.NOTEBOOK_DOST_CONFIG = {
   whatsappNumber: "",
   telegramUrl: "",
-  instagramUrl: ""
+  instagramUrl: "https://www.instagram.com/notebookdost/"
 };

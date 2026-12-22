@@ -75,3 +75,4 @@ input[type=range]{accent-color:var(--brand);padding:0;border:0;background:transp
 .live-bar.pulse{animation:pulse .35s ease}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
 @media(max-width:560px){.live-meta{display:none}.live-bar strong{font-size:23px}}
+.btn.insta{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
