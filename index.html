@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notebook Dost Purnia — Fair Copy, Diagram, Chart & Project Help</title>
+<meta name="description" content="Rajni Chowk, Purnia ke 6 km ke andar school students ke liye fair copy, diagram, chart, poster aur project help. Ghar se pickup, ghar par delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">✏️</span><div><strong>Notebook Dost Purnia</strong><small>Rajni Chowk • 6 km service area</small></div></div>
+  <a class="btn small" href="#request">Request Karo</a>
+</header>
+
+<section class="hero">
+  <p class="pill">📍 Rajni Chowk, Purnia ke aas-paas ke schools ke liye</p>
+  <h1>Fair copy, diagram, chart<br>aur project — <span>Notebook Dost!</span></h1>
+  <p class="sub">Request bharo, hum ghar se copy le jayenge, kaam karke ghar par hi de jayenge. Simple!</p>
+  <div class="hero-actions">
+    <a class="btn big" href="#request">📝 Abhi Request Bharo</a>
+    <a class="btn ghost big" href="#prices">💰 Prices Dekho</a>
+  </div>
+  <div class="steps">
+    <div>1️⃣ Form bharo</div><div>2️⃣ Hum call/WhatsApp karenge</div><div>3️⃣ Ghar se pickup</div><div>4️⃣ Kaam complete</div><div>5️⃣ Ghar par delivery</div>
+  </div>
+</section>
+
+<section id="prices" class="section">
+  <h2>💰 Prices</h2>
+  <div class="cards">
+    <article class="card highlight"><h3>📓 Fair Copy</h3><p class="price">₹8<span>/page</span></p><p>Normal Classmate-size copy ke liye neat handwriting me fair copy.</p></article>
+    <article class="card"><h3>📐 Diagram</h3><p class="price">₹11<span>/diagram</span></p><p>Science, Geography aadi ke saaf-suthre labelled diagrams.</p></article>
+    <article class="card"><h3>🎨 Chart / Poster</h3><p class="price">₹15<span>/chart</span></p><p>School chart aur poster banana.</p></article>
+    <article class="card"><h3>🏆 Full Project</h3><p class="price">₹300–₹800</p><p>Poora project bana kar denge. Final price project ke size aur material cost par depend karegi.</p></article>
+  </div>
+  <div class="note-grid">
+    <div class="note urgent">⚡ <strong>Same-day urgent work:</strong> 50% extra charge lagega.</div>
+    <div class="note">🗓️ <strong>Delivery time:</strong> pages aur queue par depend karega. Lagbhag 10 pages = 1 din (20 pages ≈ 2 din). Nayi request ko pehle wale kaam ke baad next appointment milega.</div>
+  </div>
+  <h3 class="pickup-title">🛵 Pickup charge (Rajni Chowk se ghar ki doori)</h3>
+  <div class="pickup-grid">
+    <div><strong>0–1 km</strong><span>FREE</span></div>
+    <div><strong>1–2 km</strong><span>₹10</span></div>
+    <div><strong>2–3 km</strong><span>₹15</span></div>
+    <div><strong>3–4 km</strong><span>₹25</span></div>
+    <div><strong>4–6 km</strong><span>₹50</span></div>
+    <div class="outside"><strong>6 km se bahar</strong><span>Schedule fix karna hoga</span></div>
+  </div>
+  <p class="outside-note">6 km se bahar walo ko pehle hamare <a id="telegramLink" href="#" target="_blank" rel="noopener">Telegram channel</a> ya <a id="instagramLink" href="#" target="_blank" rel="noopener">Instagram page</a> se special schedule fix karna hoga.</p>
+</section>
+
+<section id="request" class="section">
+  <h2>📝 Request Form</h2>
+  <p class="muted">Saari details bharo — neeche estimated total khud ban jayega.</p>
+  <form id="requestForm" novalidate>
+    <div class="grid2">
+      <label>Student ka naam *<input name="studentName" required placeholder="Apna naam"></label>
+      <label>Class *<input name="studentClass" required placeholder="Jaise: 8th, 10th"></label>
+    </div>
+    <label>School chuno *
+      <select name="school" id="schoolSelect" required></select>
+    </label>
+    <label id="otherSchoolWrap" hidden>Apne school ka naam likho *<input name="otherSchool" placeholder="School ka poora naam"></label>
+    <div class="grid2">
+      <label>Subject<input name="subject" placeholder="Jaise: Science, Hindi"></label>
+      <label>Kaam ka type *
+        <select name="workType" id="workType" required>
+          <option value="fair-copy">Fair Copy</option>
+          <option value="diagram">Diagram</option>
+          <option value="chart">Chart / Poster</option>
+          <option value="project">Full Project</option>
+          <option value="other">Assignment / Kuch aur likhwana hai</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid2">
+      <label>Copy ka size *
+        <select name="copySize" required>
+          <option value="Normal Classmate size">Normal Classmate size</option>
+          <option value="Long copy">Long copy</option>
+          <option value="A4 size">A4 size</option>
+          <option value="Chart paper">Chart paper</option>
+          <option value="Other">Other (notes me likho)</option>
+        </select>
+      </label>
+      <label>Kitne pages hai? *<input name="pages" id="pages" type="number" min="0" value="10" required></label>
+    </div>
+    <div class="grid2">
+      <label>Kitne diagrams hai?<input name="diagrams" id="diagrams" type="number" min="0" value="0"></label>
+      <label>Kitne chart/poster hai?<input name="charts" id="charts" type="number" min="0" value="0"></label>
+    </div>
+    <label>Project / kaam ki details<textarea name="details" rows="3" placeholder="Project ka topic, ya jo bhi likhwana/banvana hai uski details"></textarea></label>
+    <label>Ghar ka address + landmark *<textarea name="address" rows="2" required placeholder="Mohalla, gali, paas ki pehchan (landmark)"></textarea></label>
+    <div class="grid2">
+      <label>Rajni Chowk se ghar kitna door hai? *
+        <select name="distance" id="distance" required>
+          <option value="0-1">0–1 km (Pickup FREE)</option>
+          <option value="1-2">1–2 km (₹10)</option>
+          <option value="2-3">2–3 km (₹15)</option>
+          <option value="3-4">3–4 km (₹25)</option>
+          <option value="4-6">4–6 km (₹50)</option>
+          <option value="6+">6 km se zyada (schedule fix hoga)</option>
+        </select>
+      </label>
+      <label>Pickup kab karna hai?<input name="pickupWhen" type="datetime-local"></label>
+    </div>
+    <div class="grid2">
+      <label>Mobile / WhatsApp number *<input name="mobile" required inputmode="tel" placeholder="10 digit mobile number"></label>
+      <label>Parent/Guardian ka mobile<input name="parentMobile" inputmode="tel" placeholder="Mummy/Papa ka number"></label>
+    </div>
+    <label>Instagram ya koi social media ID (optional)<input name="social" placeholder="@your_id"></label>
+    <label class="check"><input type="checkbox" name="urgent" id="urgent"> ⚡ Same-day urgent chahiye (50% extra lagega)</label>
+
+    <div class="estimate" id="estimateBox"></div>
+    <p class="error" id="formError" hidden></p>
+    <button class="btn big full" type="submit">✅ Request Bhejo</button>
+    <p class="muted small">Request bhejne ke baad hum call/WhatsApp par confirm karenge. Payment delivery par.</p>
+  </form>
+  <div id="successBox" class="success" hidden></div>
+</section>
+
+<footer>
+  <p><strong>Notebook Dost Purnia</strong> — Fair copy, diagram, chart aur project help.</p>
+  <p>📍 Service area: Rajni Chowk, Purnia ke 6 km ke andar</p>
+  <p id="socialLinks"></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
