@@ -259,7 +259,7 @@ document.getElementById("downloadReceiptBtn").addEventListener("click", () => do
 
 estimate();
 
-$("#requestForm").addEventListener("submit", (e) => {
+$("#requestForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.target;
   const data = Object.fromEntries(new FormData(form).entries());
@@ -281,7 +281,7 @@ $("#requestForm").addEventListener("submit", (e) => {
   }
   err.hidden = true;
 
-  const requestId = "CK" + Date.now().toString().slice(-6);
+  const requestId = "ND" + Date.now().toString().slice(-6);
   const lines = [
     `Notebook Dost Purnia - Nayi Request (${requestId})`,
     `Naam: ${data.studentName} | Class: ${data.studentClass}`,
@@ -308,21 +308,55 @@ $("#requestForm").addEventListener("submit", (e) => {
     localStorage.setItem("notebook_dost_requests", JSON.stringify(saved));
   } catch (_) {}
 
+  // Send to backend first: request seedha owner ke admin page par jayegi.
+  let backendOk = false;
+  try {
+    const r = await fetch("/api/requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        requestId, studentName: data.studentName, studentClass: data.studentClass,
+        school, subject: data.subject || "", workType: form.workType.options[form.workType.selectedIndex].text,
+        copySize: data.copySize, pages: est.pages, diagrams: est.diagrams, charts: est.charts,
+        details: data.details || "", address: data.address, distance: data.distance,
+        mobile: data.mobile, parentMobile: data.parentMobile || "", social: data.social || "",
+        pickupWhen: data.pickupWhen || "", urgent: est.urgent,
+        estimatedTotal: est.totalText, estimatedDays: est.days
+      })
+    });
+    backendOk = r.ok;
+  } catch (_) { backendOk = false; }
+
   const box = $("#successBox");
+  const escapeHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Instagram username from config URL, for a direct DM link (ig.me/m/<username>)
+  const igUser = (String(config.instagramUrl || "").match(/instagram\.com\/([^/?#]+)/) || [])[1] || "";
+  const igDmUrl = igUser ? `https://ig.me/m/${igUser}` : config.instagramUrl;
   let actions = "";
-  if (config.whatsappNumber) {
+  if (backendOk) {
+    actions = `<p><strong>🎉 Request Notebook Dost tak pahunch gayi hai!</strong> Hum jald call/WhatsApp karke pickup time confirm karenge.</p>` +
+      (config.whatsappNumber
+        ? `<p><a class="btn wa big" href="https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">💬 WhatsApp par bhi confirm karo</a></p>`
+        : "");
+  } else if (config.whatsappNumber) {
     const wa = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    actions = `<a class="btn wa big" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp par Request Bhejo</a>`;
+    actions = `<p><a class="btn wa big" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp par Request Bhejo</a></p>
+               <p class="muted small">Button dabate hi poori request Notebook Dost ke WhatsApp par chali jayegi.</p>`;
+  } else if (igDmUrl) {
+    // No WhatsApp number yet: request still reaches the owner via Instagram DM.
+    actions = `<p><strong>Request bhejne ke 2 step:</strong></p>
+               <p><button class="btn big" id="copyBtn" type="button">1️⃣ 📋 Request Details Copy Karo</button></p>
+               <p><a class="btn insta big" href="${igDmUrl}" target="_blank" rel="noopener">2️⃣ 📸 Instagram DM me Paste Karo (@${igUser})</a></p>
+               <p class="muted small">Pehle copy karo, phir Instagram DM khol kar wahi paste karke bhej do — request seedha Notebook Dost tak pahunch jayegi.</p>`;
   } else {
-    actions = `<button class="btn big" id="copyBtn" type="button">📋 Request Details Copy Karo</button>
-               <p class="muted small">Owner ka WhatsApp number website me lagte hi ye button seedha WhatsApp par bhejega.</p>`;
+    actions = `<button class="btn big" id="copyBtn" type="button">📋 Request Details Copy Karo</button>`;
   }
-  box.innerHTML = `<h3>✅ Request taiyaar hai! ID: ${requestId}</h3>
+  box.innerHTML = `<h3>${backendOk ? "✅ Request bhej di gayi!" : "✅ Request taiyaar hai!"} ID: ${requestId}</h3>
     <p>Estimated total: <strong>${est.totalText}</strong> • Lagbhag <strong>${est.days} din</strong> ka kaam (queue ke hisaab se appointment confirm hoga).</p>
     ${est.distance === "6+" ? "<p>⚠️ Tum 6 km se bahar ho — pehle Telegram channel ya Instagram page se schedule fix karna hoga.</p>" : ""}
     ${actions}
     <p><button class="btn big" type="button" id="successPdfBtn">🧾 Download My Receipt as PDF</button></p>
-    <pre>${message}</pre>`;
+    <pre>${escapeHtml(message)}</pre>`;
   box.hidden = false;
   box.scrollIntoView({ behavior: "smooth" });
 
@@ -330,7 +364,7 @@ $("#requestForm").addEventListener("submit", (e) => {
   if (successPdfBtn) successPdfBtn.addEventListener("click", () => downloadReceiptPDF(lastReceipt));
   const copyBtn = document.getElementById("copyBtn");
   if (copyBtn) copyBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(message); copyBtn.textContent = "✅ Copy ho gaya!"; }
+    try { await navigator.clipboard.writeText(message); copyBtn.textContent = "✅ Copy ho gaya! Ab Step 2: Instagram DM me paste karo"; }
     catch (_) { copyBtn.textContent = "Neeche wali details copy kar lo"; }
   });
 });

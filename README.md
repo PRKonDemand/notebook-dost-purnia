@@ -67,3 +67,27 @@ WhatsApp number lagte hi form submit karne par request seedha owner ke WhatsApp 
 - [ ] Order status tracking (Pickup → Work in Progress → Ready → Delivered)
 - [ ] Handwriting / project samples ki gallery
 - [ ] Online advance payment (UPI)
+
+## Backend: requests owner tak kaise aayengi
+
+Student form submit karega -> request backend (`api/requests.js`, Vercel serverless)
+se hote hue Supabase database me save hogi -> owner `/admin` page par password
+daal kar saari requests dekhega, call/WhatsApp karega aur status badlega
+(Nayi -> Pickup fix -> Kaam chal raha -> Done).
+
+### Ek baar ka setup (free, ~5 minute)
+1. supabase.com par free account banao -> New Project banao.
+2. Supabase project me SQL Editor kholo -> is repo ki `supabase.sql` file ka
+   pura content paste karke Run karo (table ban jayegi).
+3. Supabase -> Project Settings -> API se ye do cheezein copy karo:
+   Project URL aur `service_role` secret key.
+4. Vercel project -> Settings -> Environment Variables me ye add karo:
+   - `SUPABASE_URL` = Project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` = service_role key (kisi ko mat bhejna!)
+   - `ADMIN_PASSWORD` = apna khud ka password (kam se kam 6 character)
+   - Optional instant Telegram alert: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+5. Vercel par Redeploy karo. Phir `tumhari-site.vercel.app/admin` kholo,
+   password daalo — requests wahi dikhengi.
+
+Jab tak backend setup nahi hota, website purane tareeke se chalegi:
+request WhatsApp/Instagram DM se bhejne ka option dikhega (fallback).
