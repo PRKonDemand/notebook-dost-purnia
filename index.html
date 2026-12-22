@@ -54,7 +54,7 @@
 
 <section id="request" class="section">
   <h2>📝 Request Form</h2>
-  <p class="muted">Saari details bharo — neeche estimated total khud ban jayega.</p>
+  <p class="muted">Jaise-jaise form bharoge, price live badhta-ghatta dikhega — neeche poora breakup aur final estimated total milega.</p>
   <form id="requestForm" novalidate>
     <div class="grid2">
       <label>Student ka naam *<input name="studentName" required placeholder="Apna naam"></label>
@@ -86,11 +86,15 @@
           <option value="Other">Other (notes me likho)</option>
         </select>
       </label>
-      <label>Kitne pages hai? *<input name="pages" id="pages" type="number" min="0" value="10" required></label>
+      <label>Kitne pages hai? * (₹8/page)
+        <span class="stepper"><button type="button" data-step="pages:-1">−</button><input name="pages" id="pages" type="number" min="0" max="500" value="10" required><button type="button" data-step="pages:1">+</button></span>
+        <input name="pagesRange" id="pagesRange" type="range" min="0" max="100" value="10">
+        <small class="muted">Slider ghumao ya + dabao — price turant badhega</small>
+      </label>
     </div>
     <div class="grid2">
-      <label>Kitne diagrams hai?<input name="diagrams" id="diagrams" type="number" min="0" value="0"></label>
-      <label>Kitne chart/poster hai?<input name="charts" id="charts" type="number" min="0" value="0"></label>
+      <label>Kitne diagrams hai? (₹11/diagram)<span class="stepper"><button type="button" data-step="diagrams:-1">−</button><input name="diagrams" id="diagrams" type="number" min="0" max="100" value="0"><button type="button" data-step="diagrams:1">+</button></span></label>
+      <label>Kitne chart/poster hai? (₹15/chart)<span class="stepper"><button type="button" data-step="charts:-1">−</button><input name="charts" id="charts" type="number" min="0" max="50" value="0"><button type="button" data-step="charts:1">+</button></span></label>
     </div>
     <label>Project / kaam ki details<textarea name="details" rows="3" placeholder="Project ka topic, ya jo bhi likhwana/banvana hai uski details"></textarea></label>
     <label>Ghar ka address + landmark *<textarea name="address" rows="2" required placeholder="Mohalla, gali, paas ki pehchan (landmark)"></textarea></label>
@@ -115,6 +119,7 @@
     <label class="check"><input type="checkbox" name="urgent" id="urgent"> ⚡ Same-day urgent chahiye (50% extra lagega)</label>
 
     <div class="estimate" id="estimateBox"></div>
+    <button class="btn ghost big full" type="button" id="downloadReceiptBtn">🧾 Download My Receipt as PDF</button>
     <p class="error" id="formError" hidden></p>
     <button class="btn big full" type="submit">✅ Request Bhejo</button>
     <p class="muted small">Request bhejne ke baad hum call/WhatsApp par confirm karenge. Payment delivery par.</p>
@@ -128,6 +133,13 @@
   <p id="socialLinks"></p>
 </footer>
 
+<div class="live-bar" id="liveBar" hidden>
+  <div><small>Estimated Total</small><strong id="liveTotal">₹0</strong></div>
+  <div class="live-meta" id="liveMeta"></div>
+  <a class="btn small" href="#estimateBox">Breakup Dekho</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

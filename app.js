@@ -71,46 +71,180 @@ $("#socialLinks").innerHTML = [
 
 function num(id) { return Math.max(0, parseInt(document.getElementById(id).value || "0", 10) || 0); }
 
+
+let lastEstimate = null;
+let lastReceipt = null;
+let shownTotal = 0;
+
+function animateTotal(target) {
+  const el = document.getElementById("liveTotal");
+  const bar = document.getElementById("liveBar");
+  if (!el) return;
+  const from = shownTotal, start = performance.now(), dur = 350;
+  bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
+  function frame(t) {
+    const k = Math.min(1, (t - start) / dur);
+    const val = Math.round(from + (target - from) * k);
+    el.textContent = "₹" + val;
+    if (k < 1) requestAnimationFrame(frame); else shownTotal = target;
+  }
+  requestAnimationFrame(frame);
+}
+
 function estimate() {
   const pages = num("pages"), diagrams = num("diagrams"), charts = num("charts");
   const isProject = $("#workType").value === "project";
   const urgent = $("#urgent").checked;
   const distance = $("#distance").value;
   const pickup = PICKUP[distance];
+  const rows = []; // [label, amountText]
+  let workMin, workMax;
 
-  let workMin, workMax, lines = [];
   if (isProject) {
     workMin = PRICES.projectMin; workMax = PRICES.projectMax;
-    lines.push(`Full project: ₹${PRICES.projectMin}–₹${PRICES.projectMax} (size + material par final hoga)`);
+    rows.push(["Full project (size + material par final hoga)", `₹${PRICES.projectMin}–₹${PRICES.projectMax}`]);
   } else {
-    const work = pages * PRICES.page + diagrams * PRICES.diagram + charts * PRICES.chart;
-    workMin = workMax = work;
-    if (pages) lines.push(`Fair copy ${pages} pages × ₹${PRICES.page} = ₹${pages * PRICES.page}`);
-    if (diagrams) lines.push(`Diagrams ${diagrams} × ₹${PRICES.diagram} = ₹${diagrams * PRICES.diagram}`);
-    if (charts) lines.push(`Chart/Poster ${charts} × ₹${PRICES.chart} = ₹${charts * PRICES.chart}`);
+    const pageCost = pages * PRICES.page;
+    const diagramCost = diagrams * PRICES.diagram;
+    const chartCost = charts * PRICES.chart;
+    workMin = workMax = pageCost + diagramCost + chartCost;
+    rows.push([`Fair copy — ${pages} pages × ₹${PRICES.page}`, `₹${pageCost}`]);
+    rows.push([`Diagrams — ${diagrams} × ₹${PRICES.diagram}`, `₹${diagramCost}`]);
+    rows.push([`Chart/Poster — ${charts} × ₹${PRICES.chart}`, `₹${chartCost}`]);
   }
+  const workBeforeUrgentMin = workMin, workBeforeUrgentMax = workMax;
   if (urgent) {
     workMin = Math.round(workMin * 1.5); workMax = Math.round(workMax * 1.5);
-    lines.push("Same-day urgent: +50% extra lag gaya");
+    const extra = workMin === workMax ? `₹${workMin - workBeforeUrgentMin}` : `₹${workMin - workBeforeUrgentMin}–₹${workMax - workBeforeUrgentMax}`;
+    rows.push(["Same-day urgent (+50%)", `+ ${extra}`]);
   }
+  rows.push(["Kaam ka subtotal", workMin === workMax ? `₹${workMin}` : `₹${workMin}–₹${workMax}`]);
   if (pickup === null) {
-    lines.push("Pickup: 6 km se bahar — pehle Telegram/Instagram se schedule fix hoga");
+    rows.push(["Pickup (6 km se bahar)", "Schedule fix hoga"]);
   } else {
-    lines.push(pickup === 0 ? "Pickup: FREE (0–1 km)" : `Pickup charge: ₹${pickup}`);
+    rows.push([`Pickup charge (${distance} km)`, pickup === 0 ? "FREE" : `₹${pickup}`]);
   }
   const totalMin = workMin + (pickup || 0), totalMax = workMax + (pickup || 0);
   const days = Math.max(1, Math.ceil(pages / PAGES_PER_DAY));
-  lines.push(`Estimated time: lagbhag ${days} din ka kaam (queue ke hisaab se appointment milega)`);
   const totalText = totalMin === totalMax ? `₹${totalMin}` : `₹${totalMin}–₹${totalMax}`;
+
   $("#estimateBox").innerHTML =
-    "<strong>🧾 Estimated Total: " + totalText + "</strong><ul>" +
-    lines.map(l => `<li>${l}</li>`).join("") + "</ul>" +
-    "<small>Final price copy dekhne ke baad confirm hoga.</small>";
-  return { pages, diagrams, charts, isProject, urgent, distance, pickup, totalText, days };
+    "<h3>🧾 Price Breakup (live)</h3>" +
+    '<table class="breakup">' +
+    rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("") +
+    `<tr class="total-row"><td>Estimated Total Cost</td><td>${totalText}</td></tr>` +
+    "</table>" +
+    `<p>🗓️ Estimated time: lagbhag <strong>${days} din</strong> ka kaam (10 pages ≈ 1 din, queue ke hisaab se appointment confirm hoga).</p>` +
+    "<small>Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment delivery par.</small>";
+
+  const bar = document.getElementById("liveBar");
+  bar.hidden = false;
+  document.getElementById("liveMeta").textContent =
+    `${pages} pages • ${diagrams} diagrams • ${charts} charts • ~${days} din`;
+  if (totalMin === totalMax) {
+    animateTotal(totalMin);
+  } else {
+    shownTotal = totalMin;
+    document.getElementById("liveTotal").textContent = totalText;
+    bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
+  }
+
+  lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin, totalMax, totalText, days, rows };
+  return lastEstimate;
 }
+
 
 ["pages", "diagrams", "charts", "workType", "urgent", "distance"].forEach(id =>
   document.getElementById(id).addEventListener("input", estimate));
+
+document.querySelectorAll("[data-step]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const [id, delta] = btn.dataset.step.split(":");
+    const input = document.getElementById(id);
+    input.value = Math.max(0, (parseInt(input.value || "0", 10) || 0) + parseInt(delta, 10));
+    if (id === "pages") document.getElementById("pagesRange").value = Math.min(100, input.value);
+    estimate();
+  });
+});
+document.getElementById("pagesRange").addEventListener("input", (e) => {
+  document.getElementById("pages").value = e.target.value;
+  estimate();
+});
+document.getElementById("pages").addEventListener("input", (e) => {
+  document.getElementById("pagesRange").value = Math.min(100, num("pages"));
+});
+
+function currentReceiptData(requestId) {
+  const form = document.getElementById("requestForm");
+  const data = Object.fromEntries(new FormData(form).entries());
+  const est = estimate();
+  const school = data.school === "Other" ? (data.otherSchool || "").trim() : (data.school || "");
+  return {
+    requestId: requestId || ("ND" + Date.now().toString().slice(-6)),
+    date: new Date().toLocaleString("en-IN"),
+    name: data.studentName || "-", studentClass: data.studentClass || "-",
+    school: school || "-", subject: data.subject || "-",
+    workType: form.workType.options[form.workType.selectedIndex].text,
+    copySize: data.copySize || "-", address: data.address || "-",
+    mobile: data.mobile || "-", parentMobile: data.parentMobile || "-",
+    social: data.social || "-", pickupWhen: data.pickupWhen || "Call par fix hoga",
+    details: data.details || "-", est
+  };
+}
+
+function downloadReceiptPDF(receipt) {
+  const r = receipt || lastReceipt || currentReceiptData();
+  const est = r.est;
+  const money = (t) => String(t).replaceAll("₹", "Rs. ");
+  if (!window.jspdf) { alert("PDF library load nahi hui. Internet check karke dobara try karo."); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  let y = 18;
+  const line = (text, size = 11, bold = false, gap = 7) => {
+    doc.setFont("helvetica", bold ? "bold" : "normal");
+    doc.setFontSize(size);
+    const wrapped = doc.splitTextToSize(String(text), 170);
+    doc.text(wrapped, 20, y);
+    y += gap * wrapped.length;
+  };
+  doc.setFillColor(255, 122, 26); doc.rect(0, 0, 210, 30, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(20);
+  doc.text("Notebook Dost Purnia", 20, 14);
+  doc.setFontSize(11); doc.setFont("helvetica", "normal");
+  doc.text("Fair copy, diagram, chart aur project help | Rajni Chowk, Purnia (6 km)", 20, 22);
+  doc.setTextColor(30, 36, 51); y = 40;
+  line("RECEIPT / ESTIMATE", 15, true, 9);
+  line(`Receipt ID: ${r.requestId}    Date: ${r.date}`);
+  line(`Naam: ${r.name}    Class: ${r.studentClass}`);
+  line(`School: ${r.school}`);
+  line(`Subject: ${r.subject}    Kaam: ${r.workType}`);
+  line(`Copy size: ${r.copySize}    Pages: ${est.pages}    Diagrams: ${est.diagrams}    Charts: ${est.charts}`);
+  line(`Address: ${r.address}`);
+  line(`Mobile: ${r.mobile}    Parent mobile: ${r.parentMobile}`);
+  line(`Pickup time: ${r.pickupWhen}    Rajni Chowk se doori: ${est.distance} km`);
+  if (r.details && r.details !== "-") line(`Details: ${r.details}`);
+  y += 3; doc.setDrawColor(255, 176, 32); doc.setLineWidth(0.6); doc.line(20, y, 190, y); y += 8;
+  line("Price Breakup", 13, true, 8);
+  est.rows.forEach(([label, amount]) => {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(11);
+    doc.text(doc.splitTextToSize(money(label), 125), 20, y);
+    doc.text(money(amount), 190, y, { align: "right" });
+    y += 7;
+  });
+  doc.line(20, y, 190, y); y += 9;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(14);
+  doc.text("Estimated Total Cost", 20, y);
+  doc.text(money(est.totalText), 190, y, { align: "right" });
+  y += 10;
+  line(`Estimated time: lagbhag ${est.days} din ka kaam (queue ke hisaab se appointment confirm hoga).`);
+  line("Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment delivery par.", 10);
+  line("Dhanyavaad! - Notebook Dost Purnia", 11, true);
+  doc.save(`Notebook-Dost-Receipt-${r.requestId}.pdf`);
+}
+
+document.getElementById("downloadReceiptBtn").addEventListener("click", () => downloadReceiptPDF());
+
 estimate();
 
 $("#requestForm").addEventListener("submit", (e) => {
@@ -149,6 +283,7 @@ $("#requestForm").addEventListener("submit", (e) => {
     `Estimated total: ${est.totalText} | Estimated time: ~${est.days} din`
   ];
   const message = lines.join("\n");
+  lastReceipt = currentReceiptData(requestId);
 
   // Save a local copy so nothing is lost
   try {
@@ -170,10 +305,13 @@ $("#requestForm").addEventListener("submit", (e) => {
     <p>Estimated total: <strong>${est.totalText}</strong> • Lagbhag <strong>${est.days} din</strong> ka kaam (queue ke hisaab se appointment confirm hoga).</p>
     ${est.distance === "6+" ? "<p>⚠️ Tum 6 km se bahar ho — pehle Telegram channel ya Instagram page se schedule fix karna hoga.</p>" : ""}
     ${actions}
+    <p><button class="btn big" type="button" id="successPdfBtn">🧾 Download My Receipt as PDF</button></p>
     <pre>${message}</pre>`;
   box.hidden = false;
   box.scrollIntoView({ behavior: "smooth" });
 
+  const successPdfBtn = document.getElementById("successPdfBtn");
+  if (successPdfBtn) successPdfBtn.addEventListener("click", () => downloadReceiptPDF(lastReceipt));
   const copyBtn = document.getElementById("copyBtn");
   if (copyBtn) copyBtn.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(message); copyBtn.textContent = "✅ Copy ho gaya!"; }
