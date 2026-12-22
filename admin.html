@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Notebook Dost — Admin Requests</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="styles.css">
 <style>
 .admin-wrap{max-width:900px;margin:auto;padding:24px 16px 60px}
@@ -20,21 +21,21 @@
 </head>
 <body>
 <div class="admin-wrap">
-  <h1>📚 Notebook Dost — Requests</h1>
+  <h1><svg class="icon logo-icon" aria-hidden="true"><use href="icons.svg#i-logo"/></svg> Notebook Dost — Requests</h1>
   <p class="muted">Sirf owner ke liye. Password daalo, saari requests yahi dikhengi.</p>
   <form id="loginForm">
     <label>Admin password
       <input type="password" id="adminPassword" autocomplete="current-password" required>
     </label>
-    <p><button class="btn big" type="submit">🔓 Requests Dekho</button>
-    <button class="btn ghost big" type="button" id="refreshBtn" hidden>🔄 Refresh</button></p>
+    <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Requests Dekho</button>
+    <button class="btn ghost big" type="button" id="refreshBtn" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg> Refresh</button></p>
     <p class="error" id="adminError" hidden></p>
   </form>
   <div class="counts" id="counts"></div>
   <div id="requestList"></div>
 </div>
 <script>
-const STATUS = {new:"🆕 Nayi", pickup_fix:"📦 Pickup fix", working:"✍️ Kaam chal raha", done:"✅ Done / Deliver", cancelled:"❌ Cancel"};
+const STATUS = {new:"Nayi", pickup_fix:"Pickup fix", working:"Kaam chal raha", done:"Done / Deliver", cancelled:"Cancel"};
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let password = sessionStorage.getItem("nd_admin_pw") || "";
 if (password) document.getElementById("adminPassword").value = password;
@@ -64,14 +65,14 @@ async function loadRequests() {
       <p><strong>ID:</strong> ${esc(x.request_id)} • ${new Date(x.created_at).toLocaleString("en-IN")}<br>
       <strong>Class:</strong> ${esc(x.student_class)} • <strong>School:</strong> ${esc(x.school)}<br>
       <strong>Subject:</strong> ${esc(x.subject || "-")} • <strong>Kaam:</strong> ${esc(x.work_type)}<br>
-      <strong>Copy:</strong> ${esc(x.copy_size)} • Pages ${x.pages} • Diagrams ${x.diagrams} • Charts ${x.charts}${x.urgent ? " • ⚡ URGENT" : ""}<br>
+      <strong>Copy:</strong> ${esc(x.copy_size)} • Pages ${x.pages} • Diagrams ${x.diagrams} • Charts ${x.charts}${x.urgent ? " • URGENT" : ""}<br>
       <strong>Estimated:</strong> ${esc(x.estimated_total)} • ~${x.estimated_days} din<br>
       <strong>Address:</strong> ${esc(x.address)} (${esc(x.distance)} km)<br>
       <strong>Mobile:</strong> ${esc(x.mobile)}${x.parent_mobile ? " • Parent: " + esc(x.parent_mobile) : ""}${x.social ? " • Social: " + esc(x.social) : ""}<br>
       <strong>Pickup:</strong> ${esc(x.pickup_when || "call par fix")}${x.details ? "<br><strong>Details:</strong> " + esc(x.details) : ""}</p>
       <div class="req-actions">
-        <a class="btn small" href="tel:${esc(x.mobile)}">📞 Call</a>
-        <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile)}">💬 WhatsApp</a>
+        <a class="btn small" href="tel:${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-phone"/></svg> Call</a>
+        <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg> WhatsApp</a>
         <select data-id="${x.id}">
           ${Object.keys(STATUS).map(s => `<option value="${s}" ${s === x.status ? "selected" : ""}>${STATUS[s]}</option>`).join("")}
         </select>

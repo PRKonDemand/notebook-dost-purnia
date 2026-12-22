@@ -86,7 +86,7 @@ module.exports = async (req, res) => {
       if (!r.ok) return send(res, 502, { ok: false, error: "save_failed" });
       const saved = await r.json();
       await notifyTelegram(
-        `📚 Notebook Dost - Nayi Request ${row.request_id}\n${row.student_name} | Class ${row.student_class}\n${row.school}\nKaam: ${row.work_type} | Pages ${row.pages} | Diagrams ${row.diagrams} | Charts ${row.charts}\nEstimated: ${row.estimated_total} | ~${row.estimated_days} din\nMobile: ${row.mobile}\nAddress: ${row.address}`
+        `Notebook Dost - Nayi Request ${row.request_id}\n${row.student_name} | Class ${row.student_class}\n${row.school}\nKaam: ${row.work_type} | Pages ${row.pages} | Diagrams ${row.diagrams} | Charts ${row.charts}\nEstimated: ${row.estimated_total} | ~${row.estimated_days} din\nMobile: ${row.mobile}\nAddress: ${row.address}`
       );
       return send(res, 201, { ok: true, requestId: row.request_id, id: saved[0] && saved[0].id });
     }

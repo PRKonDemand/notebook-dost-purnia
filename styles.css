@@ -97,3 +97,31 @@ input[type=range]{height:8px;border-radius:999px;background:linear-gradient(90de
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #ff7a1a;box-shadow:0 3px 10px rgba(255,122,26,.45);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #ff7a1a;box-shadow:0 3px 10px rgba(255,122,26,.45);cursor:pointer}
 .live-bar .btn{box-shadow:0 4px 14px rgba(255,122,26,.45)}
+
+/* Slim buttons, proper spacing, custom SVG icons (no emojis) */
+.icon{width:18px;height:18px;flex:0 0 auto;vertical-align:-3px}
+.icon.h-icon{width:22px;height:22px;color:var(--brand);vertical-align:-4px}
+.icon.note-icon{width:17px;height:17px;color:var(--brand)}
+.icon.logo-icon{width:40px;height:40px;vertical-align:middle}
+.brand .logo{display:inline-flex}
+h1 .icon.logo-icon{width:44px;height:44px;margin-right:4px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#ff7a1a,#ffb020);color:#fff;font-size:12.5px;font-weight:800;flex:0 0 auto}
+.btn{padding:9px 18px;border-radius:13px;font-size:15px;font-weight:700;gap:7px;box-shadow:0 3px 10px rgba(255,122,26,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.big{padding:11px 20px;font-size:15.5px}
+.btn.small{padding:7px 14px;font-size:13.5px;border-radius:11px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(255,122,26,.34),inset 0 1px 0 rgba(255,255,255,.4)}
+button[type=submit].btn{font-size:16px;padding:12px 20px}
+.hero-actions{gap:12px}
+.steps{gap:10px}
+.steps div{display:inline-flex;align-items:center;gap:7px}
+form .btn.full{margin-top:12px}
+#loginForm p{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.success p{margin:12px 0}
+.success .btn{margin:2px 0}
+.req-actions{gap:10px}
+.stepper button{width:40px;height:40px;font-size:22px}
+@media(max-width:560px){
+  .hero-actions{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+  #loginForm p{flex-direction:column;align-items:stretch}
+  #loginForm .btn{width:100%}
+}

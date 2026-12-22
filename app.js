@@ -1,4 +1,5 @@
 // Notebook Dost Purnia - schools, pricing and request logic
+const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="icons.svg#i-${name}"/></svg>`;
 const SCHOOL_GROUPS = [
   ["0–1 km (Rajni Chowk ke paas)", [
     "S K Mission School",
@@ -103,8 +104,8 @@ function estimate() {
     document.getElementById("liveBar").hidden = true;
     if (pdfBtn) pdfBtn.disabled = true;
     $("#estimateBox").innerHTML =
-      "<h3>🧾 Price Breakup</h3>" +
-      "<p class=\"muted\">👆 Pehle upar pages, diagram ya chart choose karo — jaise hi choose karoge, price yahi live badhta dikhega aur Estimated Total bhi aa jayega.</p>";
+      `<h3>${icon("receipt","icon h-icon")} Price Breakup</h3>` +
+      `<p class="muted">${icon("hand","icon note-icon")} Pehle upar pages, diagram ya chart choose karo — jaise hi choose karoge, price yahi live badhta dikhega aur Estimated Total bhi aa jayega.</p>`;
     lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin: 0, totalMax: 0, totalText: "—", days: 0, rows: [], hasChoice: false };
     return lastEstimate;
   }
@@ -141,12 +142,12 @@ function estimate() {
   const totalText = totalMin === totalMax ? `₹${totalMin}` : `₹${totalMin}–₹${totalMax}`;
 
   $("#estimateBox").innerHTML =
-    "<h3>🧾 Price Breakup (live)</h3>" +
+    `<h3>${icon("receipt","icon h-icon")} Price Breakup (live)</h3>` +
     '<table class="breakup">' +
     rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("") +
     `<tr class="total-row"><td>Estimated Total Cost</td><td>${totalText}</td></tr>` +
     "</table>" +
-    `<p>🗓️ Estimated time: lagbhag <strong>${days} din</strong> ka kaam (10 pages ≈ 1 din, queue ke hisaab se appointment confirm hoga).</p>` +
+    `<p>${icon("calendar","icon note-icon")} Estimated time: lagbhag <strong>${days} din</strong> ka kaam (10 pages ≈ 1 din, queue ke hisaab se appointment confirm hoga).</p>` +
     "<small>Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment delivery par.</small>";
 
   const bar = document.getElementById("liveBar");
@@ -334,28 +335,28 @@ $("#requestForm").addEventListener("submit", async (e) => {
   const igDmUrl = igUser ? `https://ig.me/m/${igUser}` : config.instagramUrl;
   let actions = "";
   if (backendOk) {
-    actions = `<p><strong>🎉 Request Notebook Dost tak pahunch gayi hai!</strong> Hum jald call/WhatsApp karke pickup time confirm karenge.</p>` +
+    actions = `<p><strong>${icon("spark","icon note-icon")} Request Notebook Dost tak pahunch gayi hai!</strong> Hum jald call/WhatsApp karke pickup time confirm karenge.</p>` +
       (config.whatsappNumber
-        ? `<p><a class="btn wa big" href="https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">💬 WhatsApp par bhi confirm karo</a></p>`
+        ? `<p><a class="btn wa big" href="https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${icon("chat")} WhatsApp par bhi confirm karo</a></p>`
         : "");
   } else if (config.whatsappNumber) {
     const wa = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    actions = `<p><a class="btn wa big" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp par Request Bhejo</a></p>
+    actions = `<p><a class="btn wa big" href="${wa}" target="_blank" rel="noopener">${icon("chat")} WhatsApp par Request Bhejo</a></p>
                <p class="muted small">Button dabate hi poori request Notebook Dost ke WhatsApp par chali jayegi.</p>`;
   } else if (igDmUrl) {
     // No WhatsApp number yet: request still reaches the owner via Instagram DM.
     actions = `<p><strong>Request bhejne ke 2 step:</strong></p>
-               <p><button class="btn big" id="copyBtn" type="button">1️⃣ 📋 Request Details Copy Karo</button></p>
-               <p><a class="btn insta big" href="${igDmUrl}" target="_blank" rel="noopener">2️⃣ 📸 Instagram DM me Paste Karo (@${igUser})</a></p>
+               <p><button class="btn big" id="copyBtn" type="button"><span class="step-num">1</span> ${icon("clipboard")} Request Details Copy Karo</button></p>
+               <p><a class="btn insta big" href="${igDmUrl}" target="_blank" rel="noopener"><span class="step-num">2</span> ${icon("instagram")} Instagram DM me Paste Karo (@${igUser})</a></p>
                <p class="muted small">Pehle copy karo, phir Instagram DM khol kar wahi paste karke bhej do — request seedha Notebook Dost tak pahunch jayegi.</p>`;
   } else {
-    actions = `<button class="btn big" id="copyBtn" type="button">📋 Request Details Copy Karo</button>`;
+    actions = `<button class="btn big" id="copyBtn" type="button">${icon("clipboard")} Request Details Copy Karo</button>`;
   }
-  box.innerHTML = `<h3>${backendOk ? "✅ Request bhej di gayi!" : "✅ Request taiyaar hai!"} ID: ${requestId}</h3>
+  box.innerHTML = `<h3>${icon("check","icon h-icon")} ${backendOk ? "Request bhej di gayi!" : "Request taiyaar hai!"} ID: ${requestId}</h3>
     <p>Estimated total: <strong>${est.totalText}</strong> • Lagbhag <strong>${est.days} din</strong> ka kaam (queue ke hisaab se appointment confirm hoga).</p>
-    ${est.distance === "6+" ? "<p>⚠️ Tum 6 km se bahar ho — pehle Telegram channel ya Instagram page se schedule fix karna hoga.</p>" : ""}
+    ${est.distance === "6+" ? `<p>${icon("warning","icon note-icon")} Tum 6 km se bahar ho — pehle Telegram channel ya Instagram page se schedule fix karna hoga.</p>` : ""}
     ${actions}
-    <p><button class="btn big" type="button" id="successPdfBtn">🧾 Download My Receipt as PDF</button></p>
+    <p><button class="btn big" type="button" id="successPdfBtn">${icon("receipt")} Download My Receipt as PDF</button></p>
     <pre>${escapeHtml(message)}</pre>`;
   box.hidden = false;
   box.scrollIntoView({ behavior: "smooth" });
@@ -364,7 +365,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
   if (successPdfBtn) successPdfBtn.addEventListener("click", () => downloadReceiptPDF(lastReceipt));
   const copyBtn = document.getElementById("copyBtn");
   if (copyBtn) copyBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(message); copyBtn.textContent = "✅ Copy ho gaya! Ab Step 2: Instagram DM me paste karo"; }
+    try { await navigator.clipboard.writeText(message); copyBtn.textContent = "Copy ho gaya! Ab Step 2: Instagram DM me paste karo"; }
     catch (_) { copyBtn.textContent = "Neeche wali details copy kar lo"; }
   });
 });
