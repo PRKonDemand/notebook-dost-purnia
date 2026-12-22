@@ -97,6 +97,18 @@ function estimate() {
   const urgent = $("#urgent").checked;
   const distance = $("#distance").value;
   const pickup = PICKUP[distance];
+  const hasChoice = pages > 0 || diagrams > 0 || charts > 0 || isProject;
+  const pdfBtn = document.getElementById("downloadReceiptBtn");
+  if (!hasChoice) {
+    document.getElementById("liveBar").hidden = true;
+    if (pdfBtn) pdfBtn.disabled = true;
+    $("#estimateBox").innerHTML =
+      "<h3>🧾 Price Breakup</h3>" +
+      "<p class=\"muted\">👆 Pehle upar pages, diagram ya chart choose karo — jaise hi choose karoge, price yahi live badhta dikhega aur Estimated Total bhi aa jayega.</p>";
+    lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin: 0, totalMax: 0, totalText: "—", days: 0, rows: [], hasChoice: false };
+    return lastEstimate;
+  }
+  if (pdfBtn) pdfBtn.disabled = false;
   const rows = []; // [label, amountText]
   let workMin, workMax;
 
@@ -149,7 +161,7 @@ function estimate() {
     bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse");
   }
 
-  lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin, totalMax, totalText, days, rows };
+  lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin, totalMax, totalText, days, rows, hasChoice: true };
   return lastEstimate;
 }
 
@@ -259,6 +271,10 @@ $("#requestForm").addEventListener("submit", (e) => {
     err.textContent = "Naam, class, school aur address bharna zaroori hai.";
     err.hidden = false; return;
   }
+  if (!est.hasChoice) {
+    err.textContent = "Pehle pages, diagram ya chart choose karo, phir request bhejo.";
+    err.hidden = false; return;
+  }
   if (!/^[6-9]\d{9}$/.test((data.mobile || "").replace(/\s/g, ""))) {
     err.textContent = "Sahi 10 digit mobile number daalo.";
     err.hidden = false; return;
@@ -296,7 +312,7 @@ $("#requestForm").addEventListener("submit", (e) => {
   let actions = "";
   if (config.whatsappNumber) {
     const wa = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    actions = `<a class="btn big" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp par Request Bhejo</a>`;
+    actions = `<a class="btn wa big" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp par Request Bhejo</a>`;
   } else {
     actions = `<button class="btn big" id="copyBtn" type="button">📋 Request Details Copy Karo</button>
                <p class="muted small">Owner ka WhatsApp number website me lagte hi ye button seedha WhatsApp par bhejega.</p>`;
