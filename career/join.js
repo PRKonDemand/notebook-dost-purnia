@@ -57,7 +57,7 @@ if (joinForm) {
     const igUser = (String(config.instagramUrl || "").match(/instagram\.com\/([^/?#]+)/) || [])[1] || "";
     box.innerHTML =
       "<h3>" + icon("check", "icon h-icon") + " " + (backendOk ? "Application pahunch gayi!" : "Application taiyaar hai!") + " ID: " + joinId + "</h3>" +
-      "<p>Hum call/WhatsApp par baat karke confirm karenge. Confirm hone par tum Notebook Dost team join karoge — deal: <strong>writer 60%, Notebook Dost 40%</strong>.</p>" +
+      "<p>Hum confirmation karenge. Confirm hone par tum Notebook Dost team join karoge — deal: <strong>writer 60%, Notebook Dost 40%</strong>.</p>" +
       (backendOk ? "" :
         '<p><button class="btn big" type="button" id="joinCopyBtn"><span class="step-num">1</span> Application Details Copy Karo</button></p>' +
         (igUser ? '<p><a class="btn insta big" href="https://ig.me/m/' + igUser + '" target="_blank" rel="noopener"><span class="step-num">2</span> ' + icon("instagram") + " Instagram DM me Paste Karo (@" + igUser + ")</a></p>" : "") +

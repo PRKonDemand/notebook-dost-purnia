@@ -194,7 +194,7 @@ function currentReceiptData(requestId) {
     workType: form.workType.options[form.workType.selectedIndex].text,
     copySize: data.copySize || "-", address: data.address || "-",
     mobile: data.mobile || "-", parentMobile: data.parentMobile || "-",
-    social: data.social || "-", pickupWhen: data.pickupWhen || "Call par fix hoga",
+    social: data.social || "-", pickupWhen: data.pickupWhen || "Confirmation par fix hoga",
     details: data.details || "-", est
   };
 }
@@ -289,7 +289,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
     `Rajni Chowk se doori: ${data.distance} km`,
     `Mobile: ${data.mobile} | Parent mobile: ${data.parentMobile || "-"}`,
     `Social: ${data.social || "-"}`,
-    `Pickup time: ${data.pickupWhen || "call par fix karenge"}`,
+    `Pickup time: ${data.pickupWhen || "confirmation par fix karenge"}`,
     `Urgent same-day: ${est.urgent ? "HAAN (+50%)" : "Nahi"}`,
     `Estimated total: ${est.totalText} | Estimated time: ~${est.days} din`
   ];
@@ -329,7 +329,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
   const igDmUrl = igUser ? `https://ig.me/m/${igUser}` : config.instagramUrl;
   let actions = "";
   if (backendOk) {
-    actions = `<p><strong>${icon("spark","icon note-icon")} Request Notebook Dost tak pahunch gayi hai!</strong> Hum jald call/WhatsApp karke pickup time confirm karenge.</p>` +
+    actions = `<p><strong>${icon("spark","icon note-icon")} Request Notebook Dost tak pahunch gayi hai!</strong> Hum jald confirmation karke pickup time fix karenge.</p>` +
       (config.whatsappNumber
         ? `<p><a class="btn wa big" href="https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${icon("chat")} WhatsApp par bhi confirm karo</a></p>`
         : "");

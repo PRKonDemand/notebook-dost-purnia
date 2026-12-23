@@ -77,7 +77,7 @@ async function loadRequests() {
       <strong>Estimated:</strong> ${esc(x.estimated_total)} • ~${x.estimated_days} din<br>
       <strong>Address:</strong> ${esc(x.address)} (${esc(x.distance)} km)<br>
       <strong>Mobile:</strong> ${esc(x.mobile)}${x.parent_mobile ? " • Parent: " + esc(x.parent_mobile) : ""}${x.social ? " • Social: " + esc(x.social) : ""}<br>
-      <strong>Pickup:</strong> ${esc(x.pickup_when || "call par fix")}${x.details ? "<br><strong>Details:</strong> " + esc(x.details) : ""}</p>
+      <strong>Pickup:</strong> ${esc(x.pickup_when || "confirmation par fix")}${x.details ? "<br><strong>Details:</strong> " + esc(x.details) : ""}</p>
       <div class="req-actions">
         <a class="btn small" href="tel:${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-phone"/></svg> Call</a>
         <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg> WhatsApp</a>
