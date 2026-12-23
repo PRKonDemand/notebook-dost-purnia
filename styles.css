@@ -164,3 +164,13 @@ form .btn.full{margin-top:12px}
 
 /* Telegram button */
 .btn.telegram{background:linear-gradient(135deg,#229ed9,#37aee2)}
+
+/* Professional footer icon links */
+.footer-icons{display:flex;justify-content:center;gap:22px;margin:14px 0 4px}
+.footer-icons .f-icon{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:var(--muted);font-weight:700}
+.footer-icons .f-icon .icon{width:24px;height:24px;padding:11px;border-radius:50%;color:#fff;box-shadow:var(--shadow)}
+.footer-icons .f-icon.insta .icon{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.footer-icons .f-icon.telegram .icon{background:linear-gradient(135deg,#229ed9,#37aee2)}
+.footer-icons .f-icon.careers .icon{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.footer-icons .f-icon small{font-size:11px}
+.footer-icons .f-icon:active .icon{transform:scale(.94)}

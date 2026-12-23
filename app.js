@@ -65,10 +65,6 @@ function setLink(id, url) {
 }
 setLink("telegramLink", config.telegramUrl);
 setLink("instagramLink", config.instagramUrl);
-$("#socialLinks").innerHTML = [
-  config.telegramUrl ? `<a href="${config.telegramUrl}" target="_blank" rel="noopener">Telegram Channel</a>` : "",
-  config.instagramUrl ? `<a href="${config.instagramUrl}" target="_blank" rel="noopener">Instagram Page</a>` : ""
-].filter(Boolean).join(" • ");
 
 function num(id) { return Math.max(0, parseInt(document.getElementById(id).value || "0", 10) || 0); }
 
