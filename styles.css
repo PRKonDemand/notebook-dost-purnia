@@ -161,3 +161,6 @@ form .btn.full{margin-top:12px}
 .brand .logo-icon{width:30px;height:30px}
 .brand strong{font-size:16px;white-space:nowrap}
 .brand small{font-size:11px;white-space:nowrap}
+
+/* Telegram button */
+.btn.telegram{background:linear-gradient(135deg,#229ed9,#37aee2)}
