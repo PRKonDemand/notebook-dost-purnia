@@ -150,7 +150,7 @@ function estimate() {
     `<tr class="total-row"><td>Estimated Total Cost</td><td>${totalText}</td></tr>` +
     "</table>" +
     `<p>${icon("calendar","icon note-icon")} Estimated time: lagbhag <strong>${days} din</strong> ka kaam (10 pages ≈ 1 din, queue ke hisaab se appointment confirm hoga).</p>` +
-    "<small>Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment delivery par.</small>";
+    "<small>Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment hum delivery ke baad hi lenge — pehle nahi.</small>";
 
   const bar = document.getElementById("liveBar");
   bar.hidden = false;
@@ -245,7 +245,7 @@ function downloadReceiptPDF(receipt) {
   doc.text(money(est.totalText), 190, y, { align: "right" });
   y += 10;
   line(`Estimated time: lagbhag ${est.days} din ka kaam (queue ke hisaab se appointment confirm hoga).`);
-  line("Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment delivery par.", 10);
+  line("Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment hum delivery ke baad hi lenge — pehle nahi.", 10);
   line("Dhanyavaad! - Notebook Dost Purnia", 11, true);
   doc.save(`Notebook-Dost-Receipt-${r.requestId}.pdf`);
 }
