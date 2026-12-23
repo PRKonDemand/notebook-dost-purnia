@@ -40,7 +40,7 @@
     <article class="card"><h3><svg class="icon h-icon" aria-hidden="true"><use href="icons.svg#i-trophy"/></svg> Full Project</h3><p class="price">₹300–₹800</p><p>Poora project bana kar denge. Final price project ke size aur material cost par depend karegi.</p></article>
   </div>
   <div class="note-grid">
-    <div class="note urgent"><svg class="icon note-icon" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg> <strong>Same-day urgent work:</strong> 50% extra charge lagega.</div>
+    <div class="note urgent"><svg class="icon note-icon" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg> <strong>Same-day urgent work:</strong> 50% extra charge lagega (sirf 30 pages tak).</div>
     <div class="note"><svg class="icon note-icon" aria-hidden="true"><use href="icons.svg#i-calendar"/></svg> <strong>Delivery time:</strong> pages aur queue par depend karega. Lagbhag 10 pages = 1 din (20 pages ≈ 2 din). Nayi request ko pehle wale kaam ke baad next appointment milega.</div>
   </div>
   <h3 class="pickup-title"><svg class="icon h-icon" aria-hidden="true"><use href="icons.svg#i-scooter"/></svg> Pickup charge (Rajni Chowk se ghar ki doori)</h3>
@@ -119,7 +119,8 @@
       <label>Parent/Guardian ka mobile<input name="parentMobile" inputmode="tel" placeholder="Mummy/Papa ka number"></label>
     </div>
     <label>Instagram ya koi social media ID (optional)<input name="social" placeholder="@your_id"></label>
-    <label class="check"><input type="checkbox" name="urgent" id="urgent"> <svg class="icon note-icon" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg> Same-day urgent chahiye (50% extra lagega)</label>
+    <label class="check" id="urgentWrap"><input type="checkbox" name="urgent" id="urgent"> <svg class="icon note-icon" aria-hidden="true"><use href="icons.svg#i-bolt"/></svg> Same-day urgent chahiye (50% extra lagega, sirf 30 pages tak)</label>
+    <p class="muted small" id="urgentNote" hidden>30 pages se zyada par same-day urgent nahi milega — itna kaam ek din me nahi hoga.</p>
 
     <div class="estimate" id="estimateBox" hidden></div>
     <button class="btn ghost big full" type="button" id="downloadReceiptBtn"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-receipt"/></svg> Download My Receipt as PDF</button>

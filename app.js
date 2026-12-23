@@ -95,7 +95,13 @@ function animateTotal(target) {
 function estimate() {
   const pages = num("pages"), diagrams = num("diagrams"), charts = num("charts");
   const isProject = $("#workType").value === "project";
-  const urgent = $("#urgent").checked;
+  const urgentAllowed = pages <= 30;
+  const urgentWrap = document.getElementById("urgentWrap");
+  const urgentNote = document.getElementById("urgentNote");
+  if (urgentWrap) urgentWrap.hidden = !urgentAllowed;
+  if (urgentNote) urgentNote.hidden = urgentAllowed;
+  if (!urgentAllowed) $("#urgent").checked = false;
+  const urgent = urgentAllowed && $("#urgent").checked;
   const distance = $("#distance").value;
   const pickup = PICKUP[distance];
   const hasChoice = pages > 0 || diagrams > 0 || charts > 0 || isProject;
