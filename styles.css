@@ -63,7 +63,6 @@ body{padding-bottom:86px}
 .stepper button{width:46px;height:46px;border-radius:12px;border:2px solid var(--brand2);background:#fff1e6;font-size:24px;font-weight:800;color:#d95f00;cursor:pointer;flex:0 0 auto}
 .stepper button:active{transform:scale(.94)}
 .stepper input{text-align:center;font-size:18px;font-weight:800;margin-top:0}
-input[type=range]{accent-color:var(--brand);padding:0;border:0;background:transparent}
 .breakup{width:100%;border-collapse:collapse;margin:10px 0}
 .breakup td{padding:7px 4px;border-bottom:1px dashed #cfe6d6}
 .breakup td:last-child{text-align:right;font-weight:800;white-space:nowrap}
@@ -93,9 +92,6 @@ button[type=submit].btn{font-size:18px;padding:16px 26px}
 .stepper button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff7a1a,#ffb020);color:#fff;font-size:26px;line-height:1;font-weight:800;cursor:pointer;box-shadow:0 5px 14px rgba(255,122,26,.35),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}
 .stepper button:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .stepper button:active{transform:scale(.92)}
-input[type=range]{height:8px;border-radius:999px;background:linear-gradient(90deg,#ffb020,#ff7a1a);outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #ff7a1a;box-shadow:0 3px 10px rgba(255,122,26,.45);cursor:pointer}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #ff7a1a;box-shadow:0 3px 10px rgba(255,122,26,.45);cursor:pointer}
 .live-bar .btn{box-shadow:0 4px 14px rgba(255,122,26,.45)}
 
 /* Slim buttons, proper spacing, custom SVG icons (no emojis) */

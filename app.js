@@ -177,16 +177,8 @@ document.querySelectorAll("[data-step]").forEach(btn => {
     const [id, delta] = btn.dataset.step.split(":");
     const input = document.getElementById(id);
     input.value = Math.max(0, (parseInt(input.value || "0", 10) || 0) + parseInt(delta, 10));
-    if (id === "pages") document.getElementById("pagesRange").value = Math.min(100, input.value);
     estimate();
   });
-});
-document.getElementById("pagesRange").addEventListener("input", (e) => {
-  document.getElementById("pages").value = e.target.value;
-  estimate();
-});
-document.getElementById("pages").addEventListener("input", (e) => {
-  document.getElementById("pagesRange").value = Math.min(100, num("pages"));
 });
 
 function currentReceiptData(requestId) {
