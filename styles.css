@@ -154,3 +154,10 @@ form .btn.full{margin-top:12px}
 /* Join team section */
 .join-cards{margin-bottom:16px}
 #join form{margin-top:6px}
+
+/* Compact header */
+.topbar{padding:6px 12px;gap:8px}
+.brand{gap:8px;min-width:0}
+.brand .logo-icon{width:30px;height:30px}
+.brand strong{font-size:16px;white-space:nowrap}
+.brand small{font-size:11px;white-space:nowrap}
