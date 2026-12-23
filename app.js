@@ -39,7 +39,7 @@ const SCHOOL_GROUPS = [
   ]]
 ];
 
-const PRICES = { page: 8, diagram: 11, chart: 15, projectMin: 300, projectMax: 800, urgentPercent: 50 };
+const PRICES = { page: 7, diagram: 11, chart: 15, projectMin: 300, projectMax: 800, urgentPercent: 50 };
 const PICKUP = { "0-1": 0, "1-2": 10, "2-3": 15, "3-4": 25, "4-6": 50, "6+": null };
 const PAGES_PER_DAY = 10;
 

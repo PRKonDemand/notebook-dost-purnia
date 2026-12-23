@@ -8,7 +8,7 @@ School students ke liye request website. Service area: **Rajni Chowk, Purnia ke 
 
 | Kaam | Price |
 |---|---|
-| Fair copy (normal Classmate-size copy) | ₹8 / page |
+| Fair copy (normal Classmate-size copy) | ₹7 / page |
 | Diagram | ₹11 / diagram |
 | Chart / Poster | ₹15 / chart |
 | Full project | ₹300–₹800 (size + material cost par final) |
