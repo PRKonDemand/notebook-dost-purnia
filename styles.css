@@ -150,3 +150,7 @@ form .btn.full{margin-top:12px}
 
 /* Small topbar Request button */
 .topbar .btn{padding:6px 12px;font-size:13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+
+/* Join team section */
+.join-cards{margin-bottom:16px}
+#join form{margin-top:6px}
