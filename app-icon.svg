@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3550"/>
+      <stop offset="1" stop-color="#171d2b"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a1e"/>
+      <stop offset="1" stop-color="#ffb020"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17b267"/>
+      <stop offset="1" stop-color="#0d7a3e"/>
+    </linearGradient>
+    <clipPath id="bookClip">
+      <rect x="262" y="162" width="500" height="700" rx="66"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="905" cy="95" r="230" fill="#ffffff" opacity="0.05"/>
+  <circle cx="80" cy="950" r="190" fill="#ff7a1a" opacity="0.08"/>
+
+  <!-- notebook -->
+  <rect x="282" y="190" width="500" height="700" rx="66" fill="#000000" opacity="0.28"/>
+  <g clip-path="url(#bookClip)">
+    <rect x="262" y="162" width="500" height="700" fill="url(#cover)"/>
+    <rect x="262" y="162" width="104" height="700" fill="#d95f00"/>
+    <polygon points="677,162 762,162 627,862 582,862" fill="#ffffff" opacity="0.12"/>
+  </g>
+  <g fill="#fff8f0">
+    <circle cx="314" cy="282" r="25"/>
+    <circle cx="314" cy="412" r="25"/>
+    <circle cx="314" cy="542" r="25"/>
+    <circle cx="314" cy="672" r="25"/>
+    <circle cx="314" cy="792" r="25"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="46" stroke-linecap="round">
+    <line x1="452" y1="322" x2="678" y2="322"/>
+    <line x1="452" y1="442" x2="678" y2="442"/>
+    <line x1="452" y1="562" x2="602" y2="562"/>
+  </g>
+
+  <!-- done badge -->
+  <circle cx="728" cy="768" r="158" fill="#000000" opacity="0.25"/>
+  <circle cx="716" cy="752" r="158" fill="#ffffff"/>
+  <circle cx="716" cy="752" r="134" fill="url(#badge)"/>
+  <path d="M638 758 L696 816 L802 686" fill="none" stroke="#ffffff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
