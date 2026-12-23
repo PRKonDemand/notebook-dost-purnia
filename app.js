@@ -103,9 +103,8 @@ function estimate() {
   if (!hasChoice) {
     document.getElementById("liveBar").hidden = true;
     if (pdfBtn) pdfBtn.disabled = true;
-    $("#estimateBox").innerHTML =
-      `<h3>${icon("receipt","icon h-icon")} Price Breakup</h3>` +
-      `<p class="muted">${icon("hand","icon note-icon")} Pehle upar pages, diagram ya chart choose karo — jaise hi choose karoge, price yahi live badhta dikhega aur Estimated Total bhi aa jayega.</p>`;
+    $("#estimateBox").hidden = true;
+    $("#estimateBox").innerHTML = "";
     lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin: 0, totalMax: 0, totalText: "—", days: 0, rows: [], hasChoice: false };
     return lastEstimate;
   }
@@ -141,6 +140,7 @@ function estimate() {
   const days = Math.max(1, Math.ceil(pages / PAGES_PER_DAY));
   const totalText = totalMin === totalMax ? `₹${totalMin}` : `₹${totalMin}–₹${totalMax}`;
 
+  $("#estimateBox").hidden = false;
   $("#estimateBox").innerHTML =
     `<h3>${icon("receipt","icon h-icon")} Price Breakup (live)</h3>` +
     '<table class="breakup">' +
