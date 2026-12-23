@@ -156,11 +156,11 @@ form .btn.full{margin-top:12px}
 #join form{margin-top:6px}
 
 /* Compact header */
-.topbar{padding:6px 12px;gap:8px}
+.topbar{padding:9px 14px;gap:10px}
 .brand{gap:8px;min-width:0}
-.brand .logo-icon{width:30px;height:30px}
-.brand strong{font-size:16px;white-space:nowrap}
-.brand small{font-size:11px;white-space:nowrap}
+.brand .logo-icon{width:37px;height:37px}
+.brand strong{font-size:18.5px;white-space:nowrap}
+.brand small{font-size:12.5px;white-space:nowrap}
 
 /* Telegram button */
 .btn.telegram{background:linear-gradient(135deg,#229ed9,#37aee2)}
