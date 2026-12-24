@@ -199,6 +199,50 @@ function currentReceiptData(requestId) {
   };
 }
 
+
+// Christmas style: 3D Santa hat drawn on canvas for the PDF receipt
+function santaHatPng() {
+  const c = document.createElement("canvas");
+  c.width = 480; c.height = 400;
+  const x = c.getContext("2d");
+  x.clearRect(0, 0, 480, 400);
+  // hat body with 3D shading
+  const body = new Path2D();
+  body.moveTo(70, 310);
+  body.bezierCurveTo(90, 170, 190, 70, 330, 55);
+  body.bezierCurveTo(405, 48, 445, 95, 420, 145);
+  body.bezierCurveTo(400, 185, 345, 190, 320, 165);
+  body.bezierCurveTo(300, 215, 315, 265, 335, 310);
+  body.closePath();
+  const g = x.createLinearGradient(70, 60, 430, 320);
+  g.addColorStop(0, "#ff6b5e"); g.addColorStop(0.45, "#e62e2e"); g.addColorStop(1, "#a3121a");
+  x.fillStyle = g; x.fill(body);
+  // soft highlight for 3D feel
+  x.save(); x.clip(body);
+  const hl = x.createRadialGradient(190, 120, 10, 190, 120, 230);
+  hl.addColorStop(0, "rgba(255,255,255,0.55)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = hl; x.fillRect(0, 0, 480, 400);
+  const sh = x.createLinearGradient(300, 0, 460, 0);
+  sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,0.28)");
+  x.fillStyle = sh; x.fillRect(0, 0, 480, 400);
+  x.restore();
+  // white fur brim with shading
+  const brim = new Path2D();
+  if (x.roundRect) brim.roundRect(48, 292, 312, 74, 37); else brim.rect(48, 292, 312, 74);
+  const bg = x.createLinearGradient(0, 292, 0, 366);
+  bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.7, "#eef1f6"); bg.addColorStop(1, "#cfd8e6");
+  x.fillStyle = bg;
+  x.shadowColor = "rgba(0,0,0,0.25)"; x.shadowBlur = 18; x.shadowOffsetY = 8;
+  x.fill(brim);
+  x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+  // pom-pom ball
+  const pom = x.createRadialGradient(405, 118, 6, 420, 140, 58);
+  pom.addColorStop(0, "#ffffff"); pom.addColorStop(0.75, "#eef1f6"); pom.addColorStop(1, "#c3cede");
+  x.fillStyle = pom;
+  x.beginPath(); x.arc(420, 140, 54, 0, Math.PI * 2); x.fill();
+  return c.toDataURL("image/png");
+}
+
 function downloadReceiptPDF(receipt) {
   const r = receipt || lastReceipt || currentReceiptData();
   const est = r.est;
@@ -214,7 +258,14 @@ function downloadReceiptPDF(receipt) {
     doc.text(wrapped, 20, y);
     y += gap * wrapped.length;
   };
-  doc.setFillColor(255, 122, 26); doc.rect(0, 0, 210, 30, "F");
+  doc.setFillColor(179, 18, 32); doc.rect(0, 0, 210, 30, "F");
+  doc.setFillColor(146, 12, 26); doc.rect(0, 22, 210, 8, "F");
+  // snow dots
+  doc.setFillColor(255, 255, 255);
+  [[8,6,1.1],[26,24,0.8],[48,5,0.9],[72,26,0.7],[96,7,1],[118,25,0.8],[140,5,0.9],[196,8,1],[204,24,0.8],[160,26,0.7]].forEach(([sx,sy,sr]) => doc.circle(sx, sy, sr, "F"));
+  try { doc.addImage(santaHatPng(), "PNG", 158, 1.5, 34, 28); } catch (_) {}
+  doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(10);
+  doc.text("Merry Christmas!", 20, 27.5);
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold"); doc.setFontSize(20);
   doc.text("Notebook Dost Purnia", 20, 14);
@@ -246,7 +297,7 @@ function downloadReceiptPDF(receipt) {
   y += 10;
   line(`Estimated time: lagbhag ${est.days} din ka kaam (queue ke hisaab se appointment confirm hoga).`);
   line("Ye estimated cost hai. Final price copy/project dekhne ke baad confirm hoga. Payment hum delivery ke baad hi lenge — pehle nahi.", 10);
-  line("Dhanyavaad! - Notebook Dost Purnia", 11, true);
+  line("Merry Christmas! Dhanyavaad! - Notebook Dost Purnia", 11, true);
   doc.save(`Notebook-Dost-Receipt-${r.requestId}.pdf`);
 }
 
