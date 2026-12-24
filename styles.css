@@ -172,3 +172,51 @@ form .btn.full{margin-top:12px}
 .footer-icons .f-icon:hover .f-badge,.footer-icons .f-icon:focus-visible .f-badge{transform:translateY(-2px);box-shadow:0 10px 20px rgba(30,36,51,.22)}
 .footer-icons .f-icon:active .f-badge{transform:scale(.94)}
 .footer-icons .f-icon:focus-visible{outline:3px solid rgba(255,122,26,.45);outline-offset:4px;border-radius:14px}
+
+/* Dark mode (har page: home, admin, careers) */
+.theme-btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:2px solid var(--brand2);background:var(--card);color:#d95f00;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn:active{transform:scale(.93)}
+html[data-theme="dark"]{
+  --ink:#f2f0eb; --muted:#a7adbd; --bg:#14171f; --card:#1e2433; --line:#333a4d;
+  --shadow:0 8px 28px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] a{color:#ffb020}
+html[data-theme="dark"] .topbar{background:rgba(20,23,31,.92)}
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .steps div,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .pickup-grid div,
+html[data-theme="dark"] form,
+html[data-theme="dark"] .btn.ghost,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .filter-panel,
+html[data-theme="dark"] .req-card,
+html[data-theme="dark"] .settings-menu{background:var(--card);color:var(--ink)}
+html[data-theme="dark"] .btn.ghost{color:#ffb020}
+html[data-theme="dark"] .btn.ghost:hover{background:#2a3042}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{background:#171c28;color:var(--ink);border-color:#333a4d}
+html[data-theme="dark"] .check,
+html[data-theme="dark"] .note.urgent{background:#2b2118;border-color:#6b4a26}
+html[data-theme="dark"] .estimate{background:#16241b}
+html[data-theme="dark"] .success{background:#16241b}
+html[data-theme="dark"] .success pre{background:#171c28}
+html[data-theme="dark"] .breakup td{border-bottom-color:#2c4636}
+html[data-theme="dark"] .footer-icons .f-icon{color:var(--muted)}
+html[data-theme="dark"] .settings-menu button:hover{background:#2a3042}
+html[data-theme="dark"] .chip b{background:#3a2a1a;color:#ffb020}
+html[data-theme="dark"] .chip.active{background:#ff7a1a;border-color:#ff7a1a;color:#fff}
+html[data-theme="dark"] .chip.active b{background:#1e2433;color:#fff}
+html[data-theme="dark"] .badge{background:#3a2a1a;color:#ffb020}
+html[data-theme="dark"] .badge.done{background:#17301f;color:#4ade80}
+html[data-theme="dark"] .badge.cancelled{background:#3a1d1d;color:#f87171}
+html[data-theme="dark"] .badge.working{background:#1c2a4a;color:#7db3ff}
+html[data-theme="dark"] .badge.pickup_fix{background:#38300f;color:#facc15}
+html[data-theme="dark"] .badge.urgent{background:#c0392b;color:#fff}
+html[data-theme="dark"] .req-time,
+html[data-theme="dark"] .filter-panel h2,
+html[data-theme="dark"] .req-meta span{color:#8b93a7}
+html[data-theme="dark"] .theme-btn{color:#ffb020}

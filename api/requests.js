@@ -115,6 +115,19 @@ module.exports = async (req, res) => {
       return send(res, 200, { ok: true });
     }
 
+    if (req.method === "DELETE") {
+      if (!isAdmin(req)) return send(res, 401, { ok: false, error: "wrong_password" });
+      const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+      const id = b.id || (req.query && req.query.id);
+      if (!id) return send(res, 400, { ok: false, error: "bad_id" });
+      const r = await fetch(tableUrl(`?id=eq.${encodeURIComponent(id)}`), {
+        method: "DELETE",
+        headers: supabaseHeaders(),
+      });
+      if (!r.ok) return send(res, 502, { ok: false, error: "delete_failed" });
+      return send(res, 200, { ok: true });
+    }
+
     return send(res, 405, { ok: false, error: "method_not_allowed" });
   } catch (e) {
     return send(res, 500, { ok: false, error: "server_error" });
