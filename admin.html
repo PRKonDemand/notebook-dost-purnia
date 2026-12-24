@@ -88,6 +88,9 @@ html[data-theme="dark"] .btn.danger{background:var(--card)}
     <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Requests Dekho</button></p>
     <p class="error" id="adminError" hidden></p>
   </form>
+  <div class="filter-panel" id="typePanel" hidden>
+    <div class="filter-chips" id="typeChips"></div>
+  </div>
   <div class="filter-panel" id="filterPanel" hidden>
     <h2>Requests Panel<span class="live-dot" title="Live"></span></h2>
     <div class="filter-chips" id="filterChips"></div>
@@ -100,6 +103,29 @@ const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&
 let password = sessionStorage.getItem("nd_admin_pw") || "";
 let allRequests = [];
 let activeFilter = "all";
+let activeType = "student";
+const TYPES = [
+  {key: "student", label: "Student Requests"},
+  {key: "career", label: "Career / Writer"},
+  {key: "complaint", label: "Complaints"}
+];
+function typeOf(x) {
+  const w = String(x.work_type || "");
+  if (w === "Complaint") return "complaint";
+  if (w.indexOf("Writer Join") === 0) return "career";
+  return "student";
+}
+function typedRequests() { return allRequests.filter(x => typeOf(x) === activeType); }
+function renderTypes() {
+  document.getElementById("typeChips").innerHTML = TYPES.map(t => {
+    const n = allRequests.filter(x => typeOf(x) === t.key).length;
+    const fresh = allRequests.filter(x => typeOf(x) === t.key && x.status === "new").length;
+    return `<button type="button" class="chip ${activeType === t.key ? "active" : ""}" data-type="${t.key}">${t.label}<b>${n}</b>${fresh ? ` <b style="background:#c0392b;color:#fff">${fresh} nayi</b>` : ""}</button>`;
+  }).join("");
+  document.querySelectorAll("[data-type]").forEach(btn => {
+    btn.addEventListener("click", () => { activeType = btn.dataset.type; activeFilter = "all"; renderTypes(); renderPanel(); renderList(); });
+  });
+}
 let knownIds = null;
 let pollTimer = null;
 if (password) document.getElementById("adminPassword").value = password;
@@ -126,10 +152,10 @@ function sectionOf(x) {
 }
 function renderPanel() {
   const counts = {};
-  allRequests.forEach(x => counts[x.status] = (counts[x.status] || 0) + 1);
+  typedRequests().forEach(x => counts[x.status] = (counts[x.status] || 0) + 1);
   const pending = (counts.new || 0) + (counts.pickup_fix || 0) + (counts.working || 0);
   const chips = [
-    {key: "all", label: "Sab", n: allRequests.length},
+    {key: "all", label: "Sab", n: typedRequests().length},
     {key: "pending", label: "Pending", n: pending},
     ...Object.keys(STATUS).map(k => ({key: k, label: STATUS[k], n: counts[k] || 0}))
   ];
@@ -146,7 +172,7 @@ function cardHtml(x) {
     ["Class", x.student_class], ["School", x.school],
     ["Subject", x.subject || "-"], ["Kaam", x.work_type],
     ["Copy", x.copy_size], ["Pages / Diagram / Chart", `${x.pages} / ${x.diagrams} / ${x.charts}`],
-    ["Estimated", `${x.estimated_total} (~${x.estimated_days} din)`], ["Pickup", x.pickup_when || "confirmation par fix"],
+    ...(typeOf(x) === "student" ? [["Estimated", `${x.estimated_total} (~${x.estimated_days} din)`], ["Pickup", x.pickup_when || "confirmation par fix"]] : []),
     ["Mobile", x.mobile], ["Parent Mobile", x.parent_mobile || "-"],
   ];
   if (x.social) meta.push(["Social", x.social]);
@@ -174,7 +200,7 @@ function cardHtml(x) {
     </div>`;
 }
 function renderList() {
-  const list = allRequests.filter(x =>
+  const list = typedRequests().filter(x =>
     activeFilter === "all" ? true :
     activeFilter === "pending" ? ["new", "pickup_fix", "working"].includes(x.status) :
     x.status === activeFilter);
@@ -233,7 +259,9 @@ async function loadRequests() {
   knownIds = new Set(allRequests.map(x => x.id));
   startWatching();
   paintNotifyBtn();
+  document.getElementById("typePanel").hidden = false;
   document.getElementById("filterPanel").hidden = false;
+  renderTypes();
   renderPanel();
   renderList();
 }
@@ -276,7 +304,7 @@ function showToast(title, sub) {
   setTimeout(() => el.remove(), 12000);
 }
 function notifyNew(x) {
-  const title = "Nayi Request — " + x.student_name;
+  const title = (typeOf(x) === "complaint" ? "Nayi Complaint — " : typeOf(x) === "career" ? "Nayi Career Application — " : "Nayi Request — ") + x.student_name;
   const sub = `${x.work_type} | Class ${x.student_class} | ${x.estimated_total}`;
   showToast(title, sub);
   beep();
@@ -365,8 +393,10 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   password = "";
   document.getElementById("adminPassword").value = "";
   document.getElementById("filterPanel").hidden = true;
+  document.getElementById("typePanel").hidden = true;
   allRequests = [];
   activeFilter = "all";
+  activeType = "student";
   document.getElementById("requestList").innerHTML = "";
   document.getElementById("settingsWrap").hidden = true;
   document.getElementById("introText").hidden = false;
