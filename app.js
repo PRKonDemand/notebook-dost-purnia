@@ -88,6 +88,32 @@ function animateTotal(target) {
   requestAnimationFrame(frame);
 }
 
+
+// PDF sirf tab download hoga jab zaroori (*) wale field bhare hon. Optional khali chalega.
+function missingRequiredFields() {
+  const form = document.getElementById("requestForm");
+  if (!form) return [];
+  const fd = new FormData(form);
+  const val = (n) => String(fd.get(n) || "").trim();
+  const missing = [];
+  if (!val("studentName")) missing.push("Student ka naam");
+  if (!val("studentClass")) missing.push("Class");
+  if (!val("school")) missing.push("School");
+  if (!val("address")) missing.push("Ghar ka address");
+  const mobile = val("mobile").replace(/\D/g, "").slice(-10);
+  if (!/^[6-9]\d{9}$/.test(mobile)) missing.push("Sahi 10 digit mobile number");
+  const est = lastEstimate || {};
+  if (!est.hasChoice) missing.push("Kaam chuno (pages / diagram / chart / project)");
+  return missing;
+}
+function refreshPdfButton() {
+  const btn = document.getElementById("downloadReceiptBtn");
+  if (!btn) return;
+  const missing = missingRequiredFields();
+  btn.disabled = missing.length > 0;
+  btn.title = missing.length ? "Pehle ye bharo: " + missing.join(", ") : "";
+}
+
 function estimate() {
   const pages = num("pages"), diagrams = num("diagrams"), charts = num("charts");
   const isProject = $("#workType").value === "project";
@@ -104,13 +130,13 @@ function estimate() {
   const pdfBtn = document.getElementById("downloadReceiptBtn");
   if (!hasChoice) {
     document.getElementById("liveBar").hidden = true;
-    if (pdfBtn) pdfBtn.disabled = true;
+    refreshPdfButton();
     $("#estimateBox").hidden = true;
     $("#estimateBox").innerHTML = "";
     lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin: 0, totalMax: 0, totalText: "—", days: 0, rows: [], hasChoice: false };
     return lastEstimate;
   }
-  if (pdfBtn) pdfBtn.disabled = false;
+  refreshPdfButton();
   const rows = []; // [label, amountText]
   let workMin, workMax;
 
@@ -171,6 +197,8 @@ function estimate() {
 
 ["pages", "diagrams", "charts", "workType", "urgent", "distance"].forEach(id =>
   document.getElementById(id).addEventListener("input", estimate));
+document.getElementById("requestForm").addEventListener("input", refreshPdfButton);
+document.getElementById("requestForm").addEventListener("change", refreshPdfButton);
 
 document.querySelectorAll("[data-step]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -244,6 +272,13 @@ function santaHatPng() {
 }
 
 function downloadReceiptPDF(receipt) {
+  if (!receipt) {
+    const missing = missingRequiredFields();
+    if (missing.length) {
+      alert("PDF download karne se pehle ye zaroori cheezein bharo:\n\n- " + missing.join("\n- ") + "\n\nOptional wale khali chhod sakte ho.");
+      return;
+    }
+  }
   const r = receipt || lastReceipt || currentReceiptData();
   const est = r.est;
   const money = (t) => String(t).replaceAll("₹", "Rs. ");
