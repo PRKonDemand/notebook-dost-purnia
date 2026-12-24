@@ -173,7 +173,7 @@ function cardHtml(x) {
     ["Subject", x.subject || "-"], ["Kaam", x.work_type],
     ["Copy", x.copy_size], ["Pages / Diagram / Chart", `${x.pages} / ${x.diagrams} / ${x.charts}`],
     ...(typeOf(x) === "student" ? [["Estimated", `${x.estimated_total} (~${x.estimated_days} din)`], ["Pickup", x.pickup_when || "confirmation par fix"]] : []),
-    ["Mobile", x.mobile], ["Parent Mobile", x.parent_mobile || "-"],
+    ["Mobile", x.mobile],
   ];
   if (x.social) meta.push(["Social", x.social]);
   meta.push(["Address", `${x.address} (${x.distance} km)`]);

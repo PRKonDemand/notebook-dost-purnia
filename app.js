@@ -223,7 +223,7 @@ function currentReceiptData(requestId) {
     school: school || "-", subject: data.subject || "-",
     workType: form.workType.options[form.workType.selectedIndex].text,
     copySize: data.copySize || "-", address: data.address || "-",
-    mobile: data.mobile || "-", parentMobile: data.parentMobile || "-",
+    mobile: data.mobile || "-",
     social: data.social || "-", pickupWhen: data.pickupWhen || "Confirmation par fix hoga",
     details: data.details || "-", est
   };
@@ -316,7 +316,7 @@ function downloadReceiptPDF(receipt) {
   line(`Subject: ${r.subject}    Kaam: ${r.workType}`);
   line(`Copy size: ${r.copySize}    Pages: ${est.pages}    Diagrams: ${est.diagrams}    Charts: ${est.charts}`);
   line(`Address: ${r.address}`);
-  line(`Mobile: ${r.mobile}    Parent mobile: ${r.parentMobile}`);
+  line(`Mobile: ${r.mobile}`);
   line(`Pickup time: ${r.pickupWhen}    Rajni Chowk se doori: ${est.distance} km`);
   if (r.details && r.details !== "-") line(`Details: ${r.details}`);
   y += 3; doc.setDrawColor(255, 176, 32); doc.setLineWidth(0.6); doc.line(20, y, 190, y); y += 8;
@@ -375,7 +375,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
     `Details: ${data.details || "-"}`,
     `Address: ${data.address}`,
     `Rajni Chowk se doori: ${data.distance} km`,
-    `Mobile: ${data.mobile} | Parent mobile: ${data.parentMobile || "-"}`,
+    `Mobile: ${data.mobile}`,
     `Social: ${data.social || "-"}`,
     `Pickup time: ${data.pickupWhen || "confirmation par fix karenge"}`,
     `Urgent same-day: ${est.urgent ? "HAAN (+50%)" : "Nahi"}`,
@@ -402,7 +402,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
         school, subject: data.subject || "", workType: form.workType.options[form.workType.selectedIndex].text,
         copySize: data.copySize, pages: est.pages, diagrams: est.diagrams, charts: est.charts,
         details: data.details || "", address: data.address, distance: data.distance,
-        mobile: data.mobile, parentMobile: data.parentMobile || "", social: data.social || "",
+        mobile: data.mobile, social: data.social || "",
         pickupWhen: data.pickupWhen || "", urgent: est.urgent,
         estimatedTotal: est.totalText, estimatedDays: est.days
       })
