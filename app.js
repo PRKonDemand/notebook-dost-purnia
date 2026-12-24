@@ -355,7 +355,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
     err.hidden = false; return;
   }
   if (!est.hasChoice) {
-    err.textContent = "Pehle pages, diagram ya chart choose karo, phir request bhejo.";
+    err.textContent = "Pehle pages, diagram ya chart choose karo, phir order bhejo.";
     err.hidden = false; return;
   }
   if (!/^[6-9]\d{9}$/.test((data.mobile || "").replace(/\s/g, ""))) {
@@ -417,24 +417,24 @@ $("#requestForm").addEventListener("submit", async (e) => {
   const igDmUrl = igUser ? `https://ig.me/m/${igUser}` : config.instagramUrl;
   let actions = "";
   if (backendOk) {
-    actions = `<p><strong>${icon("spark","icon note-icon")} Request Notebook Dost tak pahunch gayi hai!</strong> Hum jald confirmation karke pickup time fix karenge.</p>` +
+    actions = `<p><strong>${icon("spark","icon note-icon")} Order Notebook Dost tak pahunch gaya hai!</strong> Hum jald confirmation karke pickup time fix karenge.</p>` +
       (config.whatsappNumber
         ? `<p><a class="btn wa big" href="https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}" target="_blank" rel="noopener">${icon("chat")} WhatsApp par bhi confirm karo</a></p>`
         : "");
   } else if (config.whatsappNumber) {
     const wa = `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
-    actions = `<p><a class="btn wa big" href="${wa}" target="_blank" rel="noopener">${icon("chat")} WhatsApp par Request Bhejo</a></p>
-               <p class="muted small">Button dabate hi poori request Notebook Dost ke WhatsApp par chali jayegi.</p>`;
+    actions = `<p><a class="btn wa big" href="${wa}" target="_blank" rel="noopener">${icon("chat")} WhatsApp par Order Bhejo</a></p>
+               <p class="muted small">Button dabate hi poora order Notebook Dost ke WhatsApp par chali jayegi.</p>`;
   } else if (igDmUrl) {
     // No WhatsApp number yet: request still reaches the owner via Instagram DM.
-    actions = `<p><strong>Request bhejne ke 2 step:</strong></p>
-               <p><button class="btn big" id="copyBtn" type="button"><span class="step-num">1</span> ${icon("clipboard")} Request Details Copy Karo</button></p>
+    actions = `<p><strong>Order bhejne ke 2 step:</strong></p>
+               <p><button class="btn big" id="copyBtn" type="button"><span class="step-num">1</span> ${icon("clipboard")} Order Details Copy Karo</button></p>
                <p><a class="btn insta big" href="${igDmUrl}" target="_blank" rel="noopener"><span class="step-num">2</span> ${icon("instagram")} Instagram DM me Paste Karo (@${igUser})</a></p>
-               <p class="muted small">Pehle copy karo, phir Instagram DM khol kar wahi paste karke bhej do — request seedha Notebook Dost tak pahunch jayegi.</p>`;
+               <p class="muted small">Pehle copy karo, phir Instagram DM khol kar wahi paste karke bhej do — order seedha Notebook Dost tak pahunch jayegi.</p>`;
   } else {
-    actions = `<button class="btn big" id="copyBtn" type="button">${icon("clipboard")} Request Details Copy Karo</button>`;
+    actions = `<button class="btn big" id="copyBtn" type="button">${icon("clipboard")} Order Details Copy Karo</button>`;
   }
-  box.innerHTML = `<h3>${icon("check","icon h-icon")} ${backendOk ? "Request bhej di gayi!" : "Request taiyaar hai!"} ID: ${requestId}</h3>
+  box.innerHTML = `<h3>${icon("check","icon h-icon")} ${backendOk ? "Order bhej diya gaya!" : "Order taiyaar hai!"} ID: ${requestId}</h3>
     <p>Estimated total: <strong>${est.totalText}</strong> • Lagbhag <strong>${est.days} din</strong> ka kaam (queue ke hisaab se appointment confirm hoga).</p>
     ${est.distance === "6+" ? `<p>${icon("warning","icon note-icon")} Tum 6 km se bahar ho — pehle Telegram channel ya Instagram page se schedule fix karna hoga.</p>` : ""}
     ${actions}

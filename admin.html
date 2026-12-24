@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Notebook Dost — Admin Requests</title>
+<title>Notebook Dost — Admin Orders</title>
 <meta name="theme-color" content="#1e2433">
 <link rel="icon" type="image/svg+xml" href="/app-icon.svg?v=xmas1">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/app-icon-192.png?v=xmas1">
@@ -70,7 +70,7 @@ html[data-theme="dark"] .btn.danger{background:var(--card)}
 <div class="toast-wrap" id="toastWrap"></div>
 <div class="admin-wrap">
   <div class="admin-head">
-    <h1><svg class="icon logo-icon" aria-hidden="true"><use href="icons.svg#i-logo"/></svg> Notebook Dost — Requests</h1>
+    <h1><svg class="icon logo-icon" aria-hidden="true"><use href="icons.svg#i-logo"/></svg> Notebook Dost — Orders</h1>
     <div class="settings-wrap" id="settingsWrap" hidden>
       <button class="btn ghost small" type="button" id="settingsBtn" aria-haspopup="true" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-gear"/></svg> Settings</button>
       <div class="settings-menu" id="settingsMenu" hidden>
@@ -80,19 +80,19 @@ html[data-theme="dark"] .btn.danger{background:var(--card)}
       </div>
     </div>
   </div>
-  <p class="muted" id="introText">Sirf owner ke liye. Password daalo, saari requests yahi dikhengi.</p>
+  <p class="muted" id="introText">Sirf owner ke liye. Password daalo, saare orders yahi dikhenge.</p>
   <form id="loginForm">
     <label>Admin password
       <input type="password" id="adminPassword" autocomplete="current-password" required>
     </label>
-    <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Requests Dekho</button></p>
+    <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Orders Dekho</button></p>
     <p class="error" id="adminError" hidden></p>
   </form>
   <div class="filter-panel" id="typePanel" hidden>
     <div class="filter-chips" id="typeChips"></div>
   </div>
   <div class="filter-panel" id="filterPanel" hidden>
-    <h2>Requests Panel<span class="live-dot" title="Live"></span></h2>
+    <h2>Orders Panel<span class="live-dot" title="Live"></span></h2>
     <div class="filter-chips" id="filterChips"></div>
   </div>
   <div id="requestList"></div>
@@ -105,7 +105,7 @@ let allRequests = [];
 let activeFilter = "all";
 let activeType = "student";
 const TYPES = [
-  {key: "student", label: "Student Requests"},
+  {key: "student", label: "Student Orders"},
   {key: "career", label: "Career / Writer"},
   {key: "complaint", label: "Complaints"}
 ];
@@ -211,7 +211,7 @@ function renderList() {
     x.status === activeFilter);
   if (!list.length) {
     document.getElementById("requestList").innerHTML =
-      "<p class='muted' style='margin-top:18px'>Is type ki koi request nahi hai.</p>";
+      "<p class='muted' style='margin-top:18px'>Is type ka koi order nahi hai.</p>";
     return;
   }
   const groups = new Map();
@@ -227,7 +227,7 @@ function renderList() {
   ).join("");
   document.querySelectorAll("[data-delete]").forEach(btn => {
     btn.addEventListener("click", async () => {
-      if (!confirm(btn.dataset.name + " ki request hamesha ke liye delete kar dein? Ye wapas nahi aayegi.")) return;
+      if (!confirm(btn.dataset.name + " ka order hamesha ke liye delete kar dein? Ye wapas nahi aayegi.")) return;
       const r = await fetch("/api/requests", {method: "DELETE",
         headers: {"Content-Type": "application/json", "x-admin-password": password},
         body: JSON.stringify({id: btn.dataset.delete})});
@@ -309,7 +309,7 @@ function showToast(title, sub) {
   setTimeout(() => el.remove(), 12000);
 }
 function notifyNew(x) {
-  const title = (typeOf(x) === "complaint" ? "Nayi Complaint — " : typeOf(x) === "career" ? "Nayi Career Application — " : "Nayi Request — ") + x.student_name;
+  const title = (typeOf(x) === "complaint" ? "Nayi Complaint — " : typeOf(x) === "career" ? "Nayi Career Application — " : "Naya Order — ") + x.student_name;
   const sub = `${x.work_type} | Class ${x.student_class} | ${x.estimated_total}`;
   showToast(title, sub);
   beep();
@@ -351,14 +351,14 @@ document.getElementById("notifyBtn").addEventListener("click", async () => {
   closeSettings();
   if (!("Notification" in window)) { showToast("Notification support nahi hai", "Is browser me live popup chalega"); return; }
   if (Notification.permission === "granted") {
-    showToast("Notification pehle se ON hai", "Nayi request par turant alert aayega");
+    showToast("Notification pehle se ON hai", "Naye order par turant alert aayega");
     beep();
     return;
   }
   const perm = await Notification.requestPermission();
   paintNotifyBtn();
   if (perm === "granted") {
-    showToast("Notification ON ho gaya", "Ab nayi request par turant alert aayega");
+    showToast("Notification ON ho gaya", "Ab naye order par turant alert aayega");
     beep();
   } else {
     showToast("Notification allow nahi hua", "Page khula rahega to popup + awaaz phir bhi aayegi");

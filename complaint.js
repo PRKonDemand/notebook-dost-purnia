@@ -69,7 +69,7 @@
       studentName: name, mobile: mobile,
       school: "Complaint", subject: topic,
       workType: "Complaint",
-      details: (reqId ? "Request ID: " + reqId + "\n" : "") + details + (photos.length ? "\n[PHOTOS]" + photos.join("[PHOTO]") : ""),
+      details: (reqId ? "Order ID: " + reqId + "\n" : "") + details + (photos.length ? "\n[PHOTOS]" + photos.join("[PHOTO]") : ""),
       social: String(fd.get("cSocial") || "").trim(),
       address: "-", distance: "0", estimatedTotal: "-", estimatedDays: 0
     };
