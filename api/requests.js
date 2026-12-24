@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
         pages: Math.max(0, parseInt(b.pages, 10) || 0),
         diagrams: Math.max(0, parseInt(b.diagrams, 10) || 0),
         charts: Math.max(0, parseInt(b.charts, 10) || 0),
-        details: String(b.details || "").slice(0, 1000),
+        details: String(b.details || "").slice(0, 900000),
         address: String(b.address || "").slice(0, 500),
         distance: String(b.distance || "").slice(0, 10),
         mobile,

@@ -45,6 +45,10 @@
     </label>
     <label>Poori baat likho *<textarea name="cDetails" rows="5" required placeholder="Kya hua, kab hua, aur tum kya chahte ho — saaf-saaf likho"></textarea></label>
     <label>Instagram ID (optional)<input name="cSocial" placeholder="@your_id"></label>
+    <label>Photo saboot ke taur par (optional, zyada se zyada 2 photo)
+      <input type="file" id="cPhotos" accept="image/*" multiple>
+    </label>
+    <div id="photoPreview" style="display:flex;gap:10px;flex-wrap:wrap"></div>
     <p class="error" id="complaintError" hidden></p>
     <button class="btn big full" type="submit">Complaint Bhejo</button>
     <p class="muted small">Complaint milte hi hum confirmation karenge aur masla hal karne ki poori koshish karenge.</p>

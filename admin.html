@@ -177,7 +177,11 @@ function cardHtml(x) {
   ];
   if (x.social) meta.push(["Social", x.social]);
   meta.push(["Address", `${x.address} (${x.distance} km)`]);
-  if (x.details) meta.push(["Details", x.details]);
+  const rawDetails = String(x.details || "");
+  const photoParts = rawDetails.split("[PHOTOS]");
+  const cleanDetails = photoParts[0].trim();
+  const photos = photoParts[1] ? photoParts[1].split("[PHOTO]").filter(p => p.indexOf("data:image/") === 0) : [];
+  if (cleanDetails) meta.push(["Details", cleanDetails]);
   return `
     <div class="req-card ${esc(x.status)}">
       <div class="req-top"><h3>${esc(x.student_name)}</h3><span class="req-time">${time}</span></div>
@@ -189,6 +193,7 @@ function cardHtml(x) {
       <div class="req-meta">
         ${meta.map(([k, v]) => `<div class="${k === "Address" || k === "Details" ? "wide" : ""}"><span>${k}</span><strong>${esc(v)}</strong></div>`).join("")}
       </div>
+      ${photos.length ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">${photos.map(p => `<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="Complaint photo" style="width:120px;height:120px;object-fit:cover;border-radius:14px;border:1px solid var(--line)"></a>`).join("")}</div>` : ""}
       <div class="req-actions">
         <a class="btn small" href="tel:${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-phone"/></svg> Call</a>
         <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg> WhatsApp</a>
