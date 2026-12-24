@@ -46,4 +46,16 @@
   <circle cx="716" cy="752" r="158" fill="#ffffff"/>
   <circle cx="716" cy="752" r="134" fill="url(#badge)"/>
   <path d="M638 758 L696 816 L802 686" fill="none" stroke="#ffffff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- christmas: halki barf + santa topi -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="120" cy="120" r="10"/><circle cx="210" cy="70" r="7"/><circle cx="880" cy="300" r="9"/>
+    <circle cx="950" cy="520" r="7"/><circle cx="90" cy="430" r="8"/><circle cx="160" cy="860" r="7"/>
+    <circle cx="900" cy="880" r="10"/><circle cx="70" cy="650" r="6"/>
+  </g>
+  <g transform="rotate(16 660 190)">
+    <polygon points="520,240 660,30 880,220 800,320 600,340" fill="#d62828"/>
+    <polygon points="660,30 880,220 800,320 720,190" fill="#b71c1c"/>
+    <rect x="480" y="270" width="380" height="78" rx="39" fill="#ffffff"/>
+    <circle cx="890" cy="210" r="52" fill="#ffffff"/>
+  </g>
 </svg>
