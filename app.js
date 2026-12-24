@@ -134,6 +134,7 @@ function estimate() {
     $("#estimateBox").hidden = true;
     $("#estimateBox").innerHTML = "";
     lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin: 0, totalMax: 0, totalText: "—", days: 0, rows: [], hasChoice: false };
+    refreshPdfButton();
     return lastEstimate;
   }
   refreshPdfButton();
@@ -191,6 +192,7 @@ function estimate() {
   }
 
   lastEstimate = { pages, diagrams, charts, isProject, urgent, distance, pickup, totalMin, totalMax, totalText, days, rows, hasChoice: true };
+  refreshPdfButton();
   return lastEstimate;
 }
 
