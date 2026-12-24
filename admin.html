@@ -25,18 +25,33 @@
 .req-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .req-actions select{width:auto;margin:0;padding:10px}
 .counts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-head h1{margin:0}
+.settings-wrap{position:relative;flex:none}
+.settings-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;min-width:200px;z-index:20}
+.settings-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:none;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left}
+.settings-menu button:hover{background:#fff4ea}
+.settings-menu button.logout{color:#c0392b}
 </style>
 </head>
 <body>
 <div class="admin-wrap">
-  <h1><svg class="icon logo-icon" aria-hidden="true"><use href="icons.svg#i-logo"/></svg> Notebook Dost — Requests</h1>
-  <p class="muted">Sirf owner ke liye. Password daalo, saari requests yahi dikhengi.</p>
+  <div class="admin-head">
+    <h1><svg class="icon logo-icon" aria-hidden="true"><use href="icons.svg#i-logo"/></svg> Notebook Dost — Requests</h1>
+    <div class="settings-wrap" id="settingsWrap" hidden>
+      <button class="btn ghost small" type="button" id="settingsBtn" aria-haspopup="true" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-gear"/></svg> Settings</button>
+      <div class="settings-menu" id="settingsMenu" hidden>
+        <button type="button" id="refreshBtn"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg> Refresh</button>
+        <button type="button" class="logout" id="logoutBtn"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-logout"/></svg> Logout</button>
+      </div>
+    </div>
+  </div>
+  <p class="muted" id="introText">Sirf owner ke liye. Password daalo, saari requests yahi dikhengi.</p>
   <form id="loginForm">
     <label>Admin password
       <input type="password" id="adminPassword" autocomplete="current-password" required>
     </label>
-    <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Requests Dekho</button>
-    <button class="btn ghost big" type="button" id="refreshBtn" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#i-refresh"/></svg> Refresh</button></p>
+    <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Requests Dekho</button></p>
     <p class="error" id="adminError" hidden></p>
   </form>
   <div class="counts" id="counts"></div>
@@ -60,7 +75,9 @@ async function loadRequests() {
     err.hidden = false; return;
   }
   sessionStorage.setItem("nd_admin_pw", password);
-  document.getElementById("refreshBtn").hidden = false;
+  document.getElementById("introText").hidden = true;
+  document.getElementById("loginForm").hidden = true;
+  document.getElementById("settingsWrap").hidden = false;
   const list = data.requests || [];
   const counts = {};
   list.forEach(x => counts[x.status] = (counts[x.status] || 0) + 1);
@@ -101,7 +118,36 @@ document.getElementById("loginForm").addEventListener("submit", (e) => {
   password = document.getElementById("adminPassword").value;
   loadRequests();
 });
-document.getElementById("refreshBtn").addEventListener("click", loadRequests);
+const settingsMenu = document.getElementById("settingsMenu");
+const settingsBtn = document.getElementById("settingsBtn");
+function closeSettings() {
+  settingsMenu.hidden = true;
+  settingsBtn.setAttribute("aria-expanded", "false");
+}
+settingsBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const open = settingsMenu.hidden;
+  settingsMenu.hidden = !open;
+  settingsBtn.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", (e) => {
+  if (!settingsMenu.hidden && !settingsMenu.contains(e.target)) closeSettings();
+});
+document.getElementById("refreshBtn").addEventListener("click", () => {
+  closeSettings();
+  loadRequests();
+});
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  closeSettings();
+  sessionStorage.removeItem("nd_admin_pw");
+  password = "";
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("counts").innerHTML = "";
+  document.getElementById("requestList").innerHTML = "";
+  document.getElementById("settingsWrap").hidden = true;
+  document.getElementById("introText").hidden = false;
+  document.getElementById("loginForm").hidden = false;
+});
 if (password) loadRequests();
 </script>
 </body>
