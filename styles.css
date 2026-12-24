@@ -242,3 +242,40 @@ html[data-theme="dark"] .btn.danger{color:#f87171}
   .admin-head .icon.logo-icon{width:32px;height:32px}
   .admin-head{gap:8px}
 }
+
+/* UI refresh — glass, soft shadows, smooth easing (frontend only) */
+:root{--ease:cubic-bezier(.22,1,.36,1);--violet:#7c5cff}
+body{background:
+  radial-gradient(560px 380px at 12% -6%,rgba(255,176,32,.20),transparent 60%),
+  radial-gradient(620px 420px at 96% 4%,rgba(124,92,255,.16),transparent 62%),
+  radial-gradient(520px 520px at 50% 108%,rgba(255,122,26,.12),transparent 60%),
+  var(--bg)}
+.topbar{background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(120,70,0,.07)}
+html[data-theme="dark"] .topbar{background:rgba(24,27,38,.62);border-bottom-color:rgba(255,255,255,.08)}
+.hero h1 span{background:linear-gradient(92deg,#ff7a1a,#ff4d8d 55%,#7c5cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill,.steps div{background:rgba(255,255,255,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(120,70,0,.08)}
+.card,.note,.pickup-grid div{border-radius:24px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.72));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(90,55,0,.10),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 56px rgba(90,55,0,.15),inset 0 1px 0 rgba(255,255,255,.95)}
+.card.highlight{border:1.5px solid rgba(255,176,32,.75);background:linear-gradient(160deg,rgba(255,244,224,.95),rgba(255,255,255,.8))}
+form{border-radius:28px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(255,251,245,.8));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(90,55,0,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+input,select,textarea{border-radius:16px;border:1.5px solid rgba(227,213,194,.9);background:rgba(255,253,249,.9);transition:border-color .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#ff9a3c;background:#fff;box-shadow:0 0 0 4px rgba(255,154,60,.18),0 10px 26px rgba(255,122,26,.12)}
+.btn{transition:transform .35s var(--ease),box-shadow .35s var(--ease),filter .35s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,122,26,.42),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:active{transform:translateY(0) scale(.97)}
+.stepper button{border-radius:16px;transition:transform .3s var(--ease),background .3s var(--ease)}
+.stepper button:hover{background:#ffe4c7}
+.estimate{border-radius:20px;background:linear-gradient(160deg,rgba(238,250,242,.95),rgba(255,255,255,.85));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.success{border-radius:24px;box-shadow:0 20px 48px rgba(18,140,74,.14)}
+.live-bar{background:rgba(30,36,51,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.14);border-radius:24px}
+.f-badge{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.f-icon:hover .f-badge{transform:translateY(-4px) scale(1.06)}
+html[data-theme="dark"] body{background:
+  radial-gradient(560px 380px at 12% -6%,rgba(255,150,40,.14),transparent 60%),
+  radial-gradient(620px 420px at 96% 4%,rgba(124,92,255,.20),transparent 62%),
+  var(--bg)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .note,html[data-theme="dark"] .pickup-grid div,html[data-theme="dark"] form{background:linear-gradient(160deg,rgba(38,43,60,.9),rgba(28,32,46,.82));border-color:rgba(255,255,255,.09);box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme="dark"] .pill,html[data-theme="dark"] .steps div{background:rgba(38,43,60,.72);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:rgba(24,27,38,.85)}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{background:rgba(30,34,48,.95)}
+@media (prefers-reduced-motion:reduce){.card,.btn,.f-badge{transition:none}}
