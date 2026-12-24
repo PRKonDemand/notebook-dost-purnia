@@ -17,14 +17,35 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 .admin-wrap{max-width:900px;margin:auto;padding:24px 16px 60px}
-.req-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
-.req-card h3{margin:0 0 6px}
+.req-card{background:#fff;border:1px solid var(--line);border-left:6px solid #ff7a1a;border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.req-card.pickup_fix{border-left-color:#e8a400}.req-card.working{border-left-color:#1a56db}
+.req-card.done{border-left-color:#128c4a}.req-card.cancelled{border-left-color:#c0392b;opacity:.75}
+.req-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.req-top h3{margin:0;font-size:19px}
+.req-time{color:#7a8194;font-size:13px;font-weight:700;white-space:nowrap;padding-top:3px}
+.req-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.badge.urgent{background:#c0392b;color:#fff}
+.req-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:10px}
+.req-meta div{min-width:0}
+.req-meta span{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9aa1b5}
+.req-meta strong{display:block;font-size:15px;overflow-wrap:anywhere}
+.req-meta .wide{grid-column:1/-1}
+@media(max-width:560px){.req-meta{grid-template-columns:1fr 1fr}}
 .badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800;background:#fff1e6;color:#d95f00}
 .badge.done{background:#e6f7ec;color:#128c4a}.badge.cancelled{background:#fdecec;color:#c0392b}
 .badge.working{background:#e8f0fe;color:#1a56db}.badge.pickup_fix{background:#fff7db;color:#9a6b00}
 .req-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .req-actions select{width:auto;margin:0;padding:10px}
-.counts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filter-panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px;margin:16px 0 6px}
+.filter-panel h2{margin:0 0 10px;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#7a8194}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:inherit}
+.chip b{background:#fff1e6;color:#d95f00;border-radius:999px;padding:1px 8px;margin-left:5px}
+.chip.active{background:#1e2433;border-color:#1e2433;color:#fff}
+.chip.active b{background:#ff7a1a;color:#fff}
+.section-title{display:flex;align-items:center;gap:10px;margin:26px 0 4px;font-size:17px}
+.section-title::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+.section-title .badge{font-size:12px}
 .admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .admin-head h1{margin:0}
 .settings-wrap{position:relative;flex:none}
@@ -54,14 +75,118 @@
     <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Requests Dekho</button></p>
     <p class="error" id="adminError" hidden></p>
   </form>
-  <div class="counts" id="counts"></div>
+  <div class="filter-panel" id="filterPanel" hidden>
+    <h2>Requests Panel</h2>
+    <div class="filter-chips" id="filterChips"></div>
+  </div>
   <div id="requestList"></div>
 </div>
 <script>
 const STATUS = {new:"Nayi", pickup_fix:"Pickup fix", working:"Kaam chal raha", done:"Done / Deliver", cancelled:"Cancel"};
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let password = sessionStorage.getItem("nd_admin_pw") || "";
+let allRequests = [];
+let activeFilter = "all";
 if (password) document.getElementById("adminPassword").value = password;
+
+
+function dayDiff(date) {
+  const now = new Date();
+  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const startThat = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  return Math.round((startToday - startThat) / 86400000);
+}
+function sectionOf(x) {
+  const d = new Date(x.created_at);
+  const diff = dayDiff(d);
+  if (diff <= 0) return {key: "0-today", title: "Today"};
+  if (diff === 1) return {key: "1-yesterday", title: "Yesterday"};
+  if (diff < 7) {
+    const label = d.toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric", weekday: "short"});
+    return {key: "2-" + String(diff).padStart(2, "0"), title: label};
+  }
+  if (diff < 30) return {key: "3-week", title: "1 Week se purana"};
+  if (diff < 365) return {key: "4-month", title: "1 Month se purana"};
+  return {key: "5-year", title: "1 Year se purana"};
+}
+function renderPanel() {
+  const counts = {};
+  allRequests.forEach(x => counts[x.status] = (counts[x.status] || 0) + 1);
+  const pending = (counts.new || 0) + (counts.pickup_fix || 0) + (counts.working || 0);
+  const chips = [
+    {key: "all", label: "Sab", n: allRequests.length},
+    {key: "pending", label: "Pending", n: pending},
+    ...Object.keys(STATUS).map(k => ({key: k, label: STATUS[k], n: counts[k] || 0}))
+  ];
+  document.getElementById("filterChips").innerHTML = chips.map(c =>
+    `<button type="button" class="chip ${activeFilter === c.key ? "active" : ""}" data-filter="${c.key}">${c.label}<b>${c.n}</b></button>`
+  ).join("");
+  document.querySelectorAll("[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => { activeFilter = btn.dataset.filter; renderPanel(); renderList(); });
+  });
+}
+function cardHtml(x) {
+  const time = new Date(x.created_at).toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"});
+  const meta = [
+    ["Class", x.student_class], ["School", x.school],
+    ["Subject", x.subject || "-"], ["Kaam", x.work_type],
+    ["Copy", x.copy_size], ["Pages / Diagram / Chart", `${x.pages} / ${x.diagrams} / ${x.charts}`],
+    ["Estimated", `${x.estimated_total} (~${x.estimated_days} din)`], ["Pickup", x.pickup_when || "confirmation par fix"],
+    ["Mobile", x.mobile], ["Parent Mobile", x.parent_mobile || "-"],
+  ];
+  if (x.social) meta.push(["Social", x.social]);
+  meta.push(["Address", `${x.address} (${x.distance} km)`]);
+  if (x.details) meta.push(["Details", x.details]);
+  return `
+    <div class="req-card ${esc(x.status)}">
+      <div class="req-top"><h3>${esc(x.student_name)}</h3><span class="req-time">${time}</span></div>
+      <div class="req-badges">
+        <span class="badge ${esc(x.status)}">${STATUS[x.status] || esc(x.status)}</span>
+        <span class="badge">${esc(x.request_id)}</span>
+        ${x.urgent ? '<span class="badge urgent">URGENT</span>' : ""}
+      </div>
+      <div class="req-meta">
+        ${meta.map(([k, v]) => `<div class="${k === "Address" || k === "Details" ? "wide" : ""}"><span>${k}</span><strong>${esc(v)}</strong></div>`).join("")}
+      </div>
+      <div class="req-actions">
+        <a class="btn small" href="tel:${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-phone"/></svg> Call</a>
+        <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg> WhatsApp</a>
+        <select data-id="${x.id}">
+          ${Object.keys(STATUS).map(k => `<option value="${k}" ${k === x.status ? "selected" : ""}>${STATUS[k]}</option>`).join("")}
+        </select>
+      </div>
+    </div>`;
+}
+function renderList() {
+  const list = allRequests.filter(x =>
+    activeFilter === "all" ? true :
+    activeFilter === "pending" ? ["new", "pickup_fix", "working"].includes(x.status) :
+    x.status === activeFilter);
+  if (!list.length) {
+    document.getElementById("requestList").innerHTML =
+      "<p class='muted' style='margin-top:18px'>Is type ki koi request nahi hai.</p>";
+    return;
+  }
+  const groups = new Map();
+  list.forEach(x => {
+    const sec = sectionOf(x);
+    if (!groups.has(sec.key)) groups.set(sec.key, {title: sec.title, items: []});
+    groups.get(sec.key).items.push(x);
+  });
+  const ordered = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  document.getElementById("requestList").innerHTML = ordered.map(([, g]) =>
+    `<h2 class="section-title">${esc(g.title)} <span class="badge">${g.items.length}</span></h2>` +
+    g.items.map(cardHtml).join("")
+  ).join("");
+  document.querySelectorAll("select[data-id]").forEach(sel => {
+    sel.addEventListener("change", async () => {
+      await fetch("/api/requests", {method: "PATCH",
+        headers: {"Content-Type": "application/json", "x-admin-password": password},
+        body: JSON.stringify({id: sel.dataset.id, status: sel.value})});
+      loadRequests();
+    });
+  });
+}
 
 async function loadRequests() {
   const err = document.getElementById("adminError");
@@ -78,40 +203,10 @@ async function loadRequests() {
   document.getElementById("introText").hidden = true;
   document.getElementById("loginForm").hidden = true;
   document.getElementById("settingsWrap").hidden = false;
-  const list = data.requests || [];
-  const counts = {};
-  list.forEach(x => counts[x.status] = (counts[x.status] || 0) + 1);
-  document.getElementById("counts").innerHTML =
-    `<span class="badge">Total: ${list.length}</span>` +
-    Object.keys(STATUS).map(s => `<span class="badge ${s}">${STATUS[s]}: ${counts[s] || 0}</span>`).join("");
-  document.getElementById("requestList").innerHTML = list.length ? list.map(x => `
-    <div class="req-card">
-      <h3>${esc(x.student_name)} <span class="badge ${esc(x.status)}">${STATUS[x.status] || esc(x.status)}</span></h3>
-      <p><strong>ID:</strong> ${esc(x.request_id)} • ${new Date(x.created_at).toLocaleString("en-IN")}<br>
-      <strong>Class:</strong> ${esc(x.student_class)} • <strong>School:</strong> ${esc(x.school)}<br>
-      <strong>Subject:</strong> ${esc(x.subject || "-")} • <strong>Kaam:</strong> ${esc(x.work_type)}<br>
-      <strong>Copy:</strong> ${esc(x.copy_size)} • Pages ${x.pages} • Diagrams ${x.diagrams} • Charts ${x.charts}${x.urgent ? " • URGENT" : ""}<br>
-      <strong>Estimated:</strong> ${esc(x.estimated_total)} • ~${x.estimated_days} din<br>
-      <strong>Address:</strong> ${esc(x.address)} (${esc(x.distance)} km)<br>
-      <strong>Mobile:</strong> ${esc(x.mobile)}${x.parent_mobile ? " • Parent: " + esc(x.parent_mobile) : ""}${x.social ? " • Social: " + esc(x.social) : ""}<br>
-      <strong>Pickup:</strong> ${esc(x.pickup_when || "confirmation par fix")}${x.details ? "<br><strong>Details:</strong> " + esc(x.details) : ""}</p>
-      <div class="req-actions">
-        <a class="btn small" href="tel:${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-phone"/></svg> Call</a>
-        <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.mobile)}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg> WhatsApp</a>
-        <select data-id="${x.id}">
-          ${Object.keys(STATUS).map(s => `<option value="${s}" ${s === x.status ? "selected" : ""}>${STATUS[s]}</option>`).join("")}
-        </select>
-      </div>
-    </div>`).join("")
-    : "<p class='muted'>Abhi koi request nahi aayi hai.</p>";
-  document.querySelectorAll("select[data-id]").forEach(sel => {
-    sel.addEventListener("change", async () => {
-      await fetch("/api/requests", {method: "PATCH",
-        headers: {"Content-Type": "application/json", "x-admin-password": password},
-        body: JSON.stringify({id: sel.dataset.id, status: sel.value})});
-      loadRequests();
-    });
-  });
+  allRequests = data.requests || [];
+  document.getElementById("filterPanel").hidden = false;
+  renderPanel();
+  renderList();
 }
 document.getElementById("loginForm").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -142,7 +237,9 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   sessionStorage.removeItem("nd_admin_pw");
   password = "";
   document.getElementById("adminPassword").value = "";
-  document.getElementById("counts").innerHTML = "";
+  document.getElementById("filterPanel").hidden = true;
+  allRequests = [];
+  activeFilter = "all";
   document.getElementById("requestList").innerHTML = "";
   document.getElementById("settingsWrap").hidden = true;
   document.getElementById("introText").hidden = false;
