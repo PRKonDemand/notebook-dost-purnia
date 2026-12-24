@@ -5,7 +5,8 @@
     if (document.getElementById("snowLayer")) return;
     var style = document.createElement("style");
     style.textContent =
-      "#snowLayer{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}" +
+      "#snowLayer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}" +
+      "body>section,body>main,body>footer,body>div:not(.live-bar):not(#snowLayer){position:relative;z-index:1}" +
       "#snowLayer i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:snowfall linear infinite}" +
       "html[data-theme='light'] #snowLayer i{background:#bcd6f5;opacity:.7}" +
       "@keyframes snowfall{to{transform:translate3d(var(--drift),105vh,0)}}";
