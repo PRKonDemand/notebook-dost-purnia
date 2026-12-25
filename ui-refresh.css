@@ -14,3 +14,8 @@ html[data-theme="dark"] .share-btn{background:rgba(38,43,60,.8);color:#ffb020}
 html[data-theme="dark"] .quick-cards div{background:rgba(38,43,60,.72);border-color:rgba(255,255,255,.1)}
 html[data-theme="dark"] .quick-cards strong{color:#ffb020}
 @media(max-width:560px){.quick-cards{gap:8px}.quick-cards div{padding:10px 6px}.quick-cards strong{font-size:13px}}
+/* Stepper +/- calm, no bright glow */
+.stepper button{background:#fff1e6;color:#d95f00;box-shadow:none;border:1.5px solid rgba(255,154,60,.45)}
+.stepper button:hover{background:#ffe4c7;filter:none;transform:none}
+html[data-theme="dark"] .stepper button{background:rgba(255,138,30,.14);color:#ffb020;border:1.5px solid rgba(255,176,32,.35);box-shadow:none}
+html[data-theme="dark"] .stepper button:hover{background:rgba(255,138,30,.22)}
