@@ -6,7 +6,6 @@ School students ke liye request website. Service area: **Rajni Chowk, Purnia ke 
 
 **Live site:** https://notebook-dost-purnia.vercel.app
 **Instagram:** [@notebookdost](https://www.instagram.com/notebookdost/)
-**Telegram:** https://t.me/Prkgoes
 
 > **Trust rule:** Payment hum delivery ke baad hi lenge — pehle nahi. Pehle kaam complete, phir payment — yahi hamara trust hai.
 
@@ -31,7 +30,7 @@ Delivery time pages aur queue par depend karta hai — lagbhag **10 pages = 1 di
 | 2–3 km | ₹15 |
 | 3–4 km | ₹25 |
 | 4–6 km | ₹50 |
-| 6 km se bahar | Pehle Telegram channel / Instagram page se schedule fix hoga |
+| 6 km se bahar | Pehle Instagram page se schedule fix hoga |
 
 ## Features
 
