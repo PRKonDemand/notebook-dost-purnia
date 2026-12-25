@@ -63,7 +63,6 @@ function setLink(id, url) {
   const el = document.getElementById(id);
   if (url) { el.href = url; } else { el.removeAttribute("href"); el.title = "Link jald aa raha hai"; }
 }
-setLink("telegramLink", config.telegramUrl);
 setLink("instagramLink", config.instagramUrl);
 
 function num(id) { return Math.max(0, parseInt(document.getElementById(id).value || "0", 10) || 0); }
@@ -436,7 +435,7 @@ $("#requestForm").addEventListener("submit", async (e) => {
   }
   box.innerHTML = `<h3>${icon("check","icon h-icon")} ${backendOk ? "Order bhej diya gaya!" : "Order taiyaar hai!"} ID: ${requestId}</h3>
     <p>Estimated total: <strong>${est.totalText}</strong> • Lagbhag <strong>${est.days} din</strong> ka kaam (queue ke hisaab se appointment confirm hoga).</p>
-    ${est.distance === "6+" ? `<p>${icon("warning","icon note-icon")} Tum 6 km se bahar ho — pehle Telegram channel ya Instagram page se schedule fix karna hoga.</p>` : ""}
+    ${est.distance === "6+" ? `<p>${icon("warning","icon note-icon")} Tum 6 km se bahar ho — pehle Instagram page se schedule fix karna hoga.</p>` : ""}
     ${actions}
     <p><button class="btn big" type="button" id="successPdfBtn">${icon("receipt")} Download My Receipt as PDF</button></p>
     <pre>${escapeHtml(message)}</pre>`;
