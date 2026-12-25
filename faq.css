@@ -1,0 +1,9 @@
+/* FAQ section — alag file, existing styles.css untouched */
+.faq-list{display:grid;gap:12px;margin-top:18px}
+.faq-item{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:16px 20px;backdrop-filter:blur(10px)}
+.faq-item summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-size:1.4rem;font-weight:400;opacity:.55;flex:none}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:10px 0 2px;opacity:.85;line-height:1.55}
+@media (prefers-color-scheme:dark){.faq-item{background:rgba(30,30,45,.72);border-color:rgba(255,255,255,.12)}}
