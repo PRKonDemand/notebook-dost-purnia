@@ -1,0 +1,16 @@
+/* Reel-inspired UI touch (frontend only): buy-first hero, 3 quick cards, share */
+.hero .trust-line{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0d7a3e;background:rgba(23,178,103,.12);border:1px solid rgba(23,178,103,.35);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+html[data-theme="dark"] .hero .trust-line{color:#4ade80}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hero-actions .btn.big{flex:1 1 200px;justify-content:center}
+.share-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,154,60,.55);background:rgba(255,255,255,.75);color:#e05e00;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.share-btn:hover{transform:translateY(-2px)}
+.share-btn svg{width:20px;height:20px}
+html[data-theme="dark"] .share-btn{background:rgba(38,43,60,.8);color:#ffb020}
+.quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.quick-cards div{border-radius:18px;padding:12px 10px;text-align:center;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(120,70,0,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.quick-cards strong{display:block;font-size:14.5px;color:#e05e00}
+.quick-cards span{display:block;font-size:11.5px;opacity:.75;margin-top:2px;line-height:1.35}
+html[data-theme="dark"] .quick-cards div{background:rgba(38,43,60,.72);border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .quick-cards strong{color:#ffb020}
+@media(max-width:560px){.quick-cards{gap:8px}.quick-cards div{padding:10px 6px}.quick-cards strong{font-size:13px}}

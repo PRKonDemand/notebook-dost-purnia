@@ -18,6 +18,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="faq.css">
+<link rel="stylesheet" href="ui-refresh.css">
 <script src="/theme.js"></script>
 <script src="/christmas.js"></script>
 </head>
@@ -28,9 +29,17 @@
 </header>
 
 <section class="hero">
+  <span class="trust-line">Payment delivery ke baad hi — pehle nahi</span>
   <h1>Fair copy, diagram, chart<br>aur project — <span>Notebook Dost!</span></h1>
   <div class="hero-actions">
     <a class="btn big" href="#request"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-pen"/></svg> Abhi Order Bharo</a>
+    <a class="btn big ghost" href="#prices">Prices Dekho</a>
+    <button class="share-btn" id="shareBtn" type="button" aria-label="Share karo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+  </div>
+  <div class="quick-cards">
+    <div><strong>Ghar se pickup</strong><span>1 km ke andar bilkul free</span></div>
+    <div><strong>₹7/page se start</strong><span>Diagram ₹10, chart ₹15</span></div>
+    <div><strong>Ghar par delivery</strong><span>Kaam complete, phir payment</span></div>
   </div>
   <div class="steps">
     <div><span class="step-num">1</span> Form bharo</div><div><span class="step-num">2</span> Hum confirmation karenge</div><div><span class="step-num">3</span> Ghar se pickup</div><div><span class="step-num">4</span> Kaam complete</div><div><span class="step-num">5</span> Ghar par delivery</div>
@@ -153,5 +162,6 @@
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="faq.js"></script>
+<script src="ui-refresh.js"></script>
 </body>
 </html>
