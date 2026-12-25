@@ -1,8 +1,8 @@
 /* Reel-inspired UI touch (frontend only): buy-first hero, 3 quick cards, share */
 .hero .trust-line{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0d7a3e;background:rgba(23,178,103,.12);border:1px solid rgba(23,178,103,.35);border-radius:999px;padding:5px 12px;margin-bottom:12px}
 html[data-theme="dark"] .hero .trust-line{color:#4ade80}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hero-actions .btn.big{flex:1 1 200px;justify-content:center}
+.hero-actions{display:flex;flex-direction:row;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+.hero-actions .btn.big{flex:0 1 auto;padding:11px 18px;font-size:15px;justify-content:center}
 .share-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,154,60,.55);background:rgba(255,255,255,.75);color:#e05e00;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .share-btn:hover{transform:translateY(-2px)}
 .share-btn svg{width:20px;height:20px}
