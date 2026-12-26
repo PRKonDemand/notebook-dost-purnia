@@ -1,0 +1,25 @@
+/* Three-dot menu (top right): Home, Career, Complaint, Social */
+.nd-menu-wrap{position:relative;flex:none}
+.nd-menu-btn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.7);color:#1e2433;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.nd-menu-btn svg{width:20px;height:20px}
+.nd-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:190px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 14px 34px rgba(20,23,31,.18);padding:6px;display:none;z-index:200}
+.nd-menu.open{display:block}
+.nd-menu a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:#1e2433!important;text-decoration:none;font-size:15px;font-weight:600}
+.nd-menu a:hover,.nd-menu a:active{background:#fff3e2}
+.nd-menu a svg{width:20px;height:20px;flex:none;color:#e05e00}
+html[data-theme="dark"] .nd-menu-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#f3f0ea}
+html[data-theme="dark"] .nd-menu{background:#1c2029;border-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] .nd-menu a{color:#f3f0ea!important}
+html[data-theme="dark"] .nd-menu a:hover,html[data-theme="dark"] .nd-menu a:active{background:rgba(255,138,30,.14)}
+/* Phone header fit: brand + Order + theme + menu, no overlap, no cut name */
+@media (max-width:480px){
+  .topbar{padding:8px;gap:5px}
+  .topbar .brand{gap:7px;flex:1;min-width:0}
+  .topbar .brand .logo-icon{width:30px;height:30px}
+  .topbar .brand strong{font-size:14.5px}
+  .topbar .brand small{display:none}
+  .topbar .btn{padding:6px 10px;font-size:12.5px}
+  .theme-btn{width:34px;height:34px}
+  .nd-menu-btn{width:34px;height:34px}
+  .nd-menu{min-width:180px}
+}
