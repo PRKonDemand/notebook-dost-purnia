@@ -1,0 +1,9 @@
+/* Touch opacity effect — alag file, existing code untouched */
+button, .btn, a.f-icon, summary, .stepper button, input[type="checkbox"]{
+  transition:opacity .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+button:active, .btn:active, a.f-icon:active, summary:active{
+  opacity:.65;
+  transform:scale(.97);
+}
