@@ -83,7 +83,10 @@ html[data-theme="dark"] .btn.danger{background:var(--card)}
   <p class="muted" id="introText">Sirf owner ke liye. Password daalo, saare orders yahi dikhenge.</p>
   <form id="loginForm">
     <label>Admin password
-      <input type="password" id="adminPassword" autocomplete="current-password" required>
+      <span style="display:flex;gap:8px;align-items:center">
+        <input type="password" id="adminPassword" autocomplete="current-password" required style="flex:1">
+        <button class="btn ghost small" type="button" id="togglePw" aria-label="Password dikhao ya chhupao">Show</button>
+      </span>
     </label>
     <p><button class="btn big" type="submit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> Orders Dekho</button></p>
     <p class="error" id="adminError" hidden></p>
@@ -366,6 +369,13 @@ document.getElementById("notifyBtn").addEventListener("click", async () => {
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pollNew(); });
 
+document.getElementById("togglePw").addEventListener("click", () => {
+  const inp = document.getElementById("adminPassword");
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  document.getElementById("togglePw").textContent = show ? "Hide" : "Show";
+  inp.focus();
+});
 document.getElementById("loginForm").addEventListener("submit", (e) => {
   e.preventDefault();
   password = document.getElementById("adminPassword").value;
