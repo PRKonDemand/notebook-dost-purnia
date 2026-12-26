@@ -36,6 +36,24 @@ const SCHOOL_GROUPS = [
     "Government Girls Higher Secondary School",
     "Saraswati Shishu Vidya Mandir",
     "Indian Public School (Gulabbagh)"
+  ]],
+  ["Aur schools (Purnia)", [
+    "Mastermind The Smart School",
+    "Riyal Public School",
+    "SNP Kids School",
+    "Mother's Angel English School",
+    "Mother's Care English School",
+    "Star Public School",
+    "Indus Public School",
+    "Cambridge Foundation School",
+    "SR DAV School",
+    "Premier School (Madhopara)",
+    "Winners Public School",
+    "Ryan Public School (Rajni Chowk)",
+    "Sona Modern Public School",
+    "Gyan Bharti Public School",
+    "Purnia Convent English School (Line Bazar)",
+    "Ambition Public School"
   ]]
 ];
 
