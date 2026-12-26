@@ -279,3 +279,7 @@ html[data-theme="dark"] .pill,html[data-theme="dark"] .steps div{background:rgba
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:rgba(24,27,38,.85)}
 html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{background:rgba(30,34,48,.95)}
 @media (prefers-reduced-motion:reduce){.card,.btn,.f-badge{transition:none}}
+
+
+/* No blue tap flash anywhere */
+*{-webkit-tap-highlight-color:transparent}
