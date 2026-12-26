@@ -12,7 +12,7 @@
       var url = URL.createObjectURL(file);
       img.onload = function () {
         URL.revokeObjectURL(url);
-        var MAX = 1280; // WhatsApp style: bada size ghata do
+        var MAX = 1920; // HD quality: bada size halka ghata do, detail bachi rahe
         var w = img.naturalWidth, hgt = img.naturalHeight;
         if (w > MAX || hgt > MAX) {
           var scale = MAX / Math.max(w, hgt);
@@ -21,9 +21,9 @@
         var canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = hgt;
         canvas.getContext("2d").drawImage(img, 0, 0, w, hgt);
-        var q = 0.7, out = canvas.toDataURL("image/jpeg", q);
-        while (out.length > 340000 && q > 0.35) { // ~250KB tak ghatao
-          q -= 0.1; out = canvas.toDataURL("image/jpeg", q);
+        var q = 0.88, out = canvas.toDataURL("image/jpeg", q);
+        while (out.length > 820000 && q > 0.5) { // ~600KB tak, quality zyada rakho
+          q -= 0.06; out = canvas.toDataURL("image/jpeg", q);
         }
         resolve(out);
       };

@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
         pages: Math.max(0, parseInt(b.pages, 10) || 0),
         diagrams: Math.max(0, parseInt(b.diagrams, 10) || 0),
         charts: Math.max(0, parseInt(b.charts, 10) || 0),
-        details: String(b.details || "").slice(0, 900000),
+        details: String(b.details || "").slice(0, 1800000),
         address: String(b.address || "").slice(0, 500),
         distance: String(b.distance || "").slice(0, 10),
         mobile,
@@ -85,8 +85,12 @@ module.exports = async (req, res) => {
       });
       if (!r.ok) return send(res, 502, { ok: false, error: "save_failed" });
       const saved = await r.json();
+      const alertType = row.work_type === "Complaint" ? "Nayi Complaint"
+        : row.school === "Writer Team Join" ? "Nayi Writer Application"
+        : "Naya Order";
+      const alertTime = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
       await notifyTelegram(
-        `Notebook Dost - Nayi Request ${row.request_id}\n${row.student_name} | Class ${row.student_class}\n${row.school}\nKaam: ${row.work_type} | Pages ${row.pages} | Diagrams ${row.diagrams} | Charts ${row.charts}\nEstimated: ${row.estimated_total} | ~${row.estimated_days} din\nMobile: ${row.mobile}\nAddress: ${row.address}`
+        `Notebook Dost - ${alertType} (${row.request_id})\nTime: ${alertTime}\nAdmin panel me dekho: https://notebook-dost-purnia.vercel.app/admin`
       );
       return send(res, 201, { ok: true, requestId: row.request_id, id: saved[0] && saved[0].id });
     }
