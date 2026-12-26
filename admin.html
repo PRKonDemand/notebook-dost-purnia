@@ -106,7 +106,7 @@ let activeFilter = "all";
 let activeType = "student";
 const TYPES = [
   {key: "student", label: "Student Orders"},
-  {key: "career", label: "Career / Writer"},
+  {key: "career", label: "Join Team / Writer"},
   {key: "complaint", label: "Complaints"}
 ];
 function typeOf(x) {
@@ -309,7 +309,7 @@ function showToast(title, sub) {
   setTimeout(() => el.remove(), 12000);
 }
 function notifyNew(x) {
-  const title = (typeOf(x) === "complaint" ? "Nayi Complaint — " : typeOf(x) === "career" ? "Nayi Career Application — " : "Naya Order — ") + x.student_name;
+  const title = (typeOf(x) === "complaint" ? "Nayi Complaint — " : typeOf(x) === "career" ? Nayi Join Team Application — " : "Naya Order — ") + x.student_name;
   const sub = `${x.work_type} | Class ${x.student_class} | ${x.estimated_total}`;
   showToast(title, sub);
   beep();

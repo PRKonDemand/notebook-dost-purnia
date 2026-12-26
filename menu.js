@@ -1,4 +1,4 @@
-// Three-dot menu in the top right corner: Home, Career, Complaint, Social.
+// Three-dot menu in the top right corner: Home, Join Team, Complaint, Social.
 (function () {
   var ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
@@ -16,7 +16,7 @@
       '<button type="button" id="ndMenuBtn" class="nd-menu-btn" aria-label="Menu kholo" aria-haspopup="true" aria-expanded="false">' + ICONS.dots + '</button>' +
       '<nav class="nd-menu" id="ndMenu" aria-label="Menu">' +
       '<a href="/">' + ICONS.home + 'Home</a>' +
-      '<a href="/career/join">' + ICONS.career + 'Career</a>' +
+      '<a href="/career/join">' + ICONS.career + 'Join Team</a>' +
       '<a href="/complaint">' + ICONS.complaint + 'Complaint</a>' +
       '<a href="https://www.instagram.com/notebookdost" target="_blank" rel="noopener">' + ICONS.social + 'Instagram</a>' +
       '</nav>';

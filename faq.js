@@ -12,7 +12,7 @@
     ["Copy ka size bada ho to?", "Order form me copy size select karna hota hai. Badi copy par price form me estimate ke saath saaf dikh jayega, confirmation par final bata diya jayega."],
     ["Receipt milegi kya?", "Haan. Form bharne ke baad \"Download My Receipt as PDF\" se apni receipt download kar sakte ho, jisme order ki saari details aur estimated total hoga."],
     ["Kaam pasand na aaye ya koi dikkat ho to?", "Website ke neeche Complaint wala option hai. Wahan apni dikkat likho, chaaho to photo bhi laga sakte ho. Hum use dekhkar solve karenge."],
-    ["Writer team join karna hai, kaise karun?", "Neeche Careers wale icon se join form bharo. Writer ko har kaam ka 60% milta hai. Team me joining confirmation ke baad hi hoti hai."]
+    ["Writer team join karna hai, kaise karun?", "Neeche Join Team wale icon se join form bharo. Writer ko har kaam ka 60% milta hai. Team me joining confirmation ke baad hi hoti hai."]
   ];
   var section = document.createElement("section");
   section.id = "faq";
