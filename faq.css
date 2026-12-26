@@ -1,9 +1,11 @@
 /* FAQ section — alag file, existing styles.css untouched */
 .faq-list{display:grid;gap:7px;margin-top:18px}
-.faq-item{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:8px 14px;backdrop-filter:blur(10px)}
-.faq-item summary{cursor:pointer;font-weight:700;font-size:.82rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:7px}
+.faq-item{background:rgba(255,255,255,.85);color:#1c1c26;border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:8px 14px;backdrop-filter:blur(10px)}
+.faq-item summary{cursor:pointer;font-weight:700;font-size:.82rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:7px;color:#1c1c26}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{content:"+";font-size:1rem;font-weight:400;opacity:.55;flex:none}
 .faq-item[open] summary::after{content:"–"}
-.faq-item p{margin:7px 0 2px;opacity:.85;line-height:1.45;font-size:.88rem}
-@media (prefers-color-scheme:dark){.faq-item{background:rgba(30,30,45,.72);border-color:rgba(255,255,255,.12)}}
+.faq-item p{margin:7px 0 2px;opacity:.85;line-height:1.45;font-size:.88rem;color:#1c1c26}
+html[data-theme="dark"] .faq-item{background:rgba(30,30,45,.85);color:#f2f2f7;border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .faq-item summary{color:#f2f2f7}
+html[data-theme="dark"] .faq-item p{color:#f2f2f7}
