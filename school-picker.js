@@ -95,8 +95,6 @@
     syncLabel();
   }
 
-  function scan() { document.querySelectorAll("select").forEach(enhance); }
+  function scan() { document.querySelectorAll("select:not([data-custom-picker])").forEach(enhance); }
   scan();
-  // Admin panel jaise page jahan dropdown baad me bante hain
-  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 })();
