@@ -2,59 +2,59 @@
 const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="icons.svg#i-${name}"/></svg>`;
 const SCHOOL_GROUPS = [
   ["0–1 km (Rajni Chowk ke paas)", [
-    "S K Mission School",
-    "Rajni Kids World English School",
-    "Maa Sharde English School",
-    "G D Goenka Public School",
-    "Zila School",
-    "Modern English School",
-    "Mani's Kindergarten School",
+    "DAPS Purnea (Tatmatoli)",
     "Delhi Public School (Khazanchi Hat / Line Bazar)",
     "Divy Bharti Public School",
-    "DAPS Purnea (Tatmatoli)"
-  ]],
+    "G D Goenka Public School",
+    "Maa Sharde English School",
+    "Mani's Kindergarten School",
+    "Modern English School",
+    "Rajni Kids World English School",
+    "S K Mission School",
+    "Zila School"
+]],
   ["1–3 km", [
+    "Bijendra Public School (Maranga)",
     "Bright Career School",
-    "Mount Zion School",
-    "St. Mary English Medium School",
     "Don Bosco School",
     "International Public School",
-    "St. Peter's School",
-    "New St. Xavier's School",
     "Millia Convent English School (Rambagh)",
-    "Bijendra Public School (Maranga)",
     "Mother Parwati Universal School",
+    "Mount Zion School",
+    "New St. Xavier's School",
+    "St. Mary English Medium School",
+    "St. Peter's School",
     "Wisdom Convent English School (Rambagh)"
-  ]],
+]],
   ["3–6 km", [
-    "Saraswati Vidya Mandir (Rambagh)",
-    "Ursuline Convent English Medium School",
-    "Shanti Niketan Residential Public School (Rambagh)",
-    "Narayana e-Techno School (Circuit House Road)",
     "B.B.M. Higher Secondary School (Shivpuri)",
-    "Raja Prithvi Chand High School (Kali Bari Chowk)",
     "Government Girls Higher Secondary School",
+    "Indian Public School (Gulabbagh)",
+    "Narayana e-Techno School (Circuit House Road)",
+    "Raja Prithvi Chand High School (Kali Bari Chowk)",
     "Saraswati Shishu Vidya Mandir",
-    "Indian Public School (Gulabbagh)"
-  ]],
+    "Saraswati Vidya Mandir (Rambagh)",
+    "Shanti Niketan Residential Public School (Rambagh)",
+    "Ursuline Convent English Medium School"
+]],
   ["Aur schools (Purnia)", [
+    "Ambition Public School",
+    "Cambridge Foundation School",
+    "Gyan Bharti Public School",
+    "Indus Public School",
     "Mastermind The Smart School",
-    "Riyal Public School",
-    "SNP Kids School",
     "Mother's Angel English School",
     "Mother's Care English School",
-    "Star Public School",
-    "Indus Public School",
-    "Cambridge Foundation School",
-    "SR DAV School",
     "Premier School (Madhopara)",
-    "Winners Public School",
-    "Ryan Public School (Rajni Chowk)",
-    "Sona Modern Public School",
-    "Gyan Bharti Public School",
     "Purnia Convent English School (Line Bazar)",
-    "Ambition Public School"
-  ]]
+    "Riyal Public School",
+    "Ryan Public School (Rajni Chowk)",
+    "SNP Kids School",
+    "Sona Modern Public School",
+    "SR DAV School",
+    "Star Public School",
+    "Winners Public School"
+]]
 ];
 
 const PRICES = { page: 7, diagram: 10, chart: 15, projectMin: 300, projectMax: 800, urgentPercent: 50 };
