@@ -126,9 +126,8 @@ function missingRequiredFields() {
 function refreshPdfButton() {
   const btn = document.getElementById("downloadReceiptBtn");
   if (!btn) return;
-  const missing = missingRequiredFields();
-  btn.disabled = missing.length > 0;
-  btn.title = missing.length ? "Pehle ye bharo: " + missing.join(", ") : "";
+  btn.disabled = false;
+  btn.title = lastReceipt ? "" : "Receipt order karne ke baad milegi";
 }
 
 function estimate() {
@@ -291,12 +290,9 @@ function santaHatPng() {
 }
 
 function downloadReceiptPDF(receipt) {
-  if (!receipt) {
-    const missing = missingRequiredFields();
-    if (missing.length) {
-      alert("PDF download karne se pehle ye zaroori cheezein bharo:\n\n- " + missing.join("\n- ") + "\n\nOptional wale khali chhod sakte ho.");
-      return;
-    }
+  if (!receipt && !lastReceipt) {
+    alert("Pehle order karo, receipt order ke baad hi download hogi.");
+    return;
   }
   const r = receipt || lastReceipt || currentReceiptData();
   const est = r.est;
