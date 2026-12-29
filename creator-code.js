@@ -7,7 +7,7 @@
   var social = form.querySelector('input[name="social"]');
   if (!social) return;
   var label = document.createElement("label");
-  label.textContent = "Creator code (agar kisi ke kehne par order kar rahe ho)";
+  label.textContent = "Referral Code (Optional)";
   var input = document.createElement("input");
   input.name = "creatorCode";
   input.placeholder = "Jaise: CHANDANI";
