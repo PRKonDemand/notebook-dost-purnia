@@ -283,3 +283,10 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
 
 /* No blue tap flash anywhere */
 *{-webkit-tap-highlight-color:transparent}
+
+/* Black & white badges per theme: Instagram, Join Team, Complaint, dark-mode button */
+.footer-icons .f-badge{background:#111!important}
+html[data-theme="dark"] .footer-icons .f-badge{background:#fff!important}
+html[data-theme="dark"] .footer-icons .f-badge img{filter:invert(1)}
+.topbar .theme-btn{background:#111;border-color:#111}
+html[data-theme="dark"] .topbar .theme-btn{background:#fff;border-color:#fff}
