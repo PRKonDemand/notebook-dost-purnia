@@ -21,7 +21,7 @@
       var dark = document.documentElement.getAttribute("data-theme") === "dark";
       var isAdmin = location.pathname.indexOf('/admin') === 0;
       btn.innerHTML = isAdmin ? (dark ? SUN : MOON) : NIGHT;
-      btn.style.filter = (!isAdmin && !dark) ? 'invert(1)' : '';
+      var timg = btn.querySelector('img'); if (timg) timg.style.filter = (!isAdmin && !dark) ? 'invert(1)' : '';
       btn.setAttribute("aria-label", dark ? "Light mode karo" : "Dark mode karo");
       btn.title = dark ? "Light mode" : "Dark mode";
     }
