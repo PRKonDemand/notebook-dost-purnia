@@ -29,8 +29,10 @@
   border-radius:999px;
   padding:2px 12px;
   font-weight:800;
+  font-size:30px;
+  line-height:1.15;
 }
-#prices .price span{color:#c2703d}
+#prices .price span{color:#c2703d;font-size:16px}
 html[data-theme="dark"] #prices{
   background:linear-gradient(180deg,#241a10 0%,#1d150c 100%);
 }
