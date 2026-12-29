@@ -1,7 +1,7 @@
 /* Prices section palette: orange primary, warm cream background,
    white cards, dark navy text, soft orange/yellow price highlights. */
 #prices{
-  background:linear-gradient(180deg,#fff6e8 0%,#fff1dc 100%);
+  background:transparent;
   border-radius:24px;
   margin:14px;
   padding:20px 16px;
@@ -33,9 +33,7 @@
   line-height:1.15;
 }
 #prices .price span{color:#c2703d;font-size:16px}
-html[data-theme="dark"] #prices{
-  background:linear-gradient(180deg,#241a10 0%,#1d150c 100%);
-}
+html[data-theme="dark"] #prices{background:transparent}
 html[data-theme="dark"] #prices h2,
 html[data-theme="dark"] #prices .card h3{color:#fff7ea}
 html[data-theme="dark"] #prices .card{
