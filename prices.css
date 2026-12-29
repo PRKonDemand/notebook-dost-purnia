@@ -1,0 +1,53 @@
+/* Prices section palette: orange primary, warm cream background,
+   white cards, dark navy text, soft orange/yellow price highlights. */
+#prices{
+  background:linear-gradient(180deg,#fff6e8 0%,#fff1dc 100%);
+  border-radius:24px;
+  margin:14px;
+  padding:20px 16px;
+}
+#prices h2{color:#16213c}
+#prices h2 .icon{color:#f97316}
+#prices .card{
+  background:#ffffff;
+  border:1.5px solid #ffe3c2;
+  border-radius:18px;
+  box-shadow:0 6px 18px rgba(249,115,22,.08);
+  color:#16213c;
+}
+#prices .card.highlight{
+  background:linear-gradient(160deg,#fffaf0,#fff3d6);
+  border-color:#fbbf24;
+}
+#prices .card h3{color:#16213c}
+#prices .card h3 .icon{color:#f97316}
+#prices .card p{color:#4b5872}
+#prices .price{
+  display:inline-block;
+  background:linear-gradient(90deg,#ffedd5,#fef3c7);
+  color:#ea580c;
+  border-radius:999px;
+  padding:2px 12px;
+  font-weight:800;
+}
+#prices .price span{color:#c2703d}
+html[data-theme="dark"] #prices{
+  background:linear-gradient(180deg,#241a10 0%,#1d150c 100%);
+}
+html[data-theme="dark"] #prices h2,
+html[data-theme="dark"] #prices .card h3{color:#fff7ea}
+html[data-theme="dark"] #prices .card{
+  background:#2b2118;
+  border-color:#57402a;
+  color:#fff7ea;
+}
+html[data-theme="dark"] #prices .card.highlight{
+  background:linear-gradient(160deg,#38281a,#2e2114);
+  border-color:#b45309;
+}
+html[data-theme="dark"] #prices .card p{color:#e8dcc8}
+html[data-theme="dark"] #prices .price{
+  background:linear-gradient(90deg,#7c2d12,#713f12);
+  color:#fdba74;
+}
+html[data-theme="dark"] #prices .price span{color:#fcd9a8}
