@@ -1,5 +1,5 @@
 // Join Notebook Dost Purnia page
-const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="/icons.svg#i-${name}"/></svg>`;
+const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="/icons-v2.svg#i-${name}"/></svg>`;
 const config = window.NOTEBOOK_DOST_CONFIG || {};
 
 // Join Notebook Dost Purnia (writer team application, 60/40 deal)

@@ -1,5 +1,5 @@
 // Notebook Dost Purnia - schools, pricing and request logic
-const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="icons.svg#i-${name}"/></svg>`;
+const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="icons-v2.svg#i-${name}"/></svg>`;
 const SCHOOL_GROUPS = [
   ["0–1 km (Rajni Chowk ke paas)", [
     "DAPS Purnea (Tatmatoli)",
