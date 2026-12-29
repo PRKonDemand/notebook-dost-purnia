@@ -288,5 +288,5 @@ html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[da
 .footer-icons .f-badge{background:#111!important}
 html[data-theme="dark"] .footer-icons .f-badge{background:#fff!important}
 html[data-theme="dark"] .footer-icons .f-badge img{filter:invert(1)}
-.topbar .theme-btn{background:linear-gradient(135deg,#111 55%,#ff7a1a 130%);border-color:#ff7a1a;box-shadow:0 4px 14px rgba(255,122,26,.35)}
+.topbar .theme-btn{background:linear-gradient(135deg,#ff8a2a,#ff6a00);border-color:#ff7a1a;box-shadow:0 4px 14px rgba(255,122,26,.4)}
 html[data-theme="dark"] .topbar .theme-btn{background:#fff;border-color:#fff}
