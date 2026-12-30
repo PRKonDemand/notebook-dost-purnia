@@ -29,9 +29,9 @@ html[data-theme="dark"] .topbar .theme-btn{color:#202124}
 .nd-menu a svg{color:var(--icon-active)}
 /* Footer badges: black badge + white icon in light, white badge + black icon in dark */
 .footer-icons .f-badge{background:#111111}
-.footer-icons .f-badge img{filter:invert(1)}
+.footer-icons .f-badge img{filter:none}
 html[data-theme="dark"] .footer-icons .f-badge{background:#ffffff}
-html[data-theme="dark"] .footer-icons .f-badge img{filter:none}
+html[data-theme="dark"] .footer-icons .f-badge img{filter:invert(1)}
 .footer-icons .f-icon{color:var(--icon-secondary)}
 /* Picker tick = active accent; chevron follows primary */
 .nd-pick-opt .nd-tick{color:var(--icon-active)}
