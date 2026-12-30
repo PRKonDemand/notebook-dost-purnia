@@ -1,0 +1,42 @@
+/* Theme-aware icon tokens (separate file, public pages).
+   SVG icons use currentColor, so setting color here adapts every icon. */
+:root{
+  --icon-primary:#202124;
+  --icon-secondary:#666666;
+  --icon-active:#f97316;
+  --icon-disabled:#9aa0a6;
+  --icon-on-accent:#ffffff;
+}
+html[data-theme="dark"]{
+  --icon-primary:#f1f3f5;
+  --icon-secondary:#a0a0a0;
+  --icon-active:#ffb020;
+  --icon-disabled:#6b7280;
+  --icon-on-accent:#ffffff;
+}
+/* Base icons inherit the primary token */
+.icon{color:var(--icon-primary)}
+/* Heading / note icons are the active accent */
+.icon.h-icon,.icon.note-icon{color:var(--icon-active)}
+#prices h2 .icon,#prices .card h3 .icon{color:var(--icon-active)}
+/* Icons inside filled accent buttons stay white for contrast */
+.btn .icon,.btn svg{color:var(--icon-on-accent)}
+.btn.ghost .icon,.btn.ghost svg{color:var(--icon-active)}
+/* Header controls: theme button + three-dot menu */
+.topbar .theme-btn{color:var(--icon-on-accent)}
+html[data-theme="dark"] .topbar .theme-btn{color:#202124}
+.nd-menu-btn{color:var(--icon-primary)}
+.nd-menu a svg{color:var(--icon-active)}
+/* Footer badges: black badge + white icon in light, white badge + black icon in dark */
+.footer-icons .f-badge{background:#111111}
+.footer-icons .f-badge img{filter:invert(1)}
+html[data-theme="dark"] .footer-icons .f-badge{background:#ffffff}
+html[data-theme="dark"] .footer-icons .f-badge img{filter:none}
+.footer-icons .f-icon{color:var(--icon-secondary)}
+/* Picker tick = active accent; chevron follows primary */
+.nd-pick-opt .nd-tick{color:var(--icon-active)}
+/* Disabled state */
+button:disabled .icon,button:disabled svg,.icon[aria-disabled="true"]{color:var(--icon-disabled)}
+/* Focus visibility */
+a:focus-visible .icon,button:focus-visible .icon{color:var(--icon-active)}
+.btn:focus-visible .icon{color:var(--icon-on-accent)}
