@@ -26,3 +26,14 @@ html[data-theme="dark"] .stepper button:hover{background:rgba(255,138,30,.22)}
 html[data-theme="dark"] .quick-cards{background:rgba(38,43,60,.72);border-color:rgba(255,255,255,.1)}
 html[data-theme="dark"] .quick-cards div{background:transparent}
 html[data-theme="dark"] .quick-cards div+div{border-left-color:rgba(255,255,255,.12)}
+
+/* Reel fixes: hierarchy, spacing, alignment, one button */
+.hero{padding:56px 20px 40px}
+.hero h1{letter-spacing:-.5px;line-height:1.12;margin-bottom:22px}
+.section{padding:44px 20px}
+.section h2{margin-bottom:20px}
+.steps{gap:12px;margin-top:28px}
+.cards{gap:16px}
+.card{padding:22px}
+footer{padding:40px 20px 28px}
+@media(max-width:640px){.hero{padding:44px 18px 32px}.section{padding:36px 18px}}
